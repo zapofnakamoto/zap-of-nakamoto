@@ -81,6 +81,12 @@ object ZapDesign : BrandDesign {
         }
         when {
             anchor == Anchor.ReceiveSuccess || anchor == Anchor.SendSuccess -> Celebration(context.status, context.reduceMotion)
+            // The other success screens: the celebration when money was found or a new address is ready, else the smiling zap, still.
+            anchor in SUCCESS -> {
+                val found = (context.status as? WalletStatus.Done)?.amountMsat ?: 0
+                if (anchor == Anchor.AddressAdded || found > 0) Celebration(context.status, context.reduceMotion)
+                else ZapMark(context.status, 150.dp, context.reduceMotion, celebrate = true)
+            }
             mark != null -> {
                 val size by animateDpAsState(mark, if (context.reduceMotion) snap() else tween(400, easing = FastOutSlowInEasing), label = "mark size")
                 ZapMark(context.status, size, context.reduceMotion, followEvents = anchor == Anchor.HomeHeader)
@@ -136,6 +142,9 @@ private fun Celebration(status: WalletStatus, reduceMotion: Boolean) {
         ZapMark(status, 150.dp, reduceMotion, Modifier.graphicsLayer { translationY = -hop.value * 18.dp.toPx() }, celebrate = true)
     }
 }
+
+/** The success screens other than money moving: a mint, an address or an account added, a scan finished. */
+private val SUCCESS = setOf(Anchor.MintAdded, Anchor.AddressAdded, Anchor.AccountCreated, Anchor.ScanDone)
 
 /** When the mark's drop-in (ZapMark's receive) touches down. */
 private const val LANDS_AFTER_MILLIS = 400L

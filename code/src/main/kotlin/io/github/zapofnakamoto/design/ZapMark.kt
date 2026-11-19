@@ -307,6 +307,8 @@ private class MarkMotion(private var settleNext: Boolean) {
                 send()
                 if (celebrate) face(Face.Happy, 220)
             }
+            // Something the user did worked (a mint, an address, an account added, a scan finished).
+            is WalletStatus.Done -> face(Face.Happy, 220)
             is WalletStatus.Problem -> oops()
             WalletStatus.Empty -> curious()
             WalletStatus.AwaitingPayment, WalletStatus.WaitingForRecipient -> face(Face.Waiting, 220)
