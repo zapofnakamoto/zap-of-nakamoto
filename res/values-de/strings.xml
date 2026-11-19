@@ -6,6 +6,7 @@
     <!-- Slogan und Texte beim ersten Start -->
     <string name="onboarding_tagline">Einfach zappen.</string>
     <string name="onboarding_username">Wähle deinen Namen</string>
+    <string name="claimed_body">Damit kann dir jeder Bitcoin schicken, auch wenn dein Handy aus ist.</string>
     <string name="home_empty">Noch keine Zahlungen. Bitcoin, die du empfängst und sendest, erscheinen hier.</string>
     <string name="home_wallet_empty">Noch nichts hier. Teile deine Adresse, um deine ersten Bitcoin zu bekommen, oder löse einen Zap ein.</string>
 
