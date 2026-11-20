@@ -1,11 +1,14 @@
-# Every pull request and push: the brand check and the release build against the pinned White Wallet, and the version
-# check. Releasing is release.yml's job.
+# Every pull request and push: the brand check and the release build against the pinned White Wallet, the version check
+# and the screenshots; the screenshots daily too. Releasing is release.yml's job.
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+  # White Wallet's main moves without a Zap commit while the pin is main: its screenshots are drawn again when it did.
+  schedule:
+    - cron: "17 5 * * *"
 
 permissions:
   contents: read
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -47,4 +51,93 @@ jobs:
         if: failure()
         with:
           name: reports
+          retention-days: 7
           path: white-wallet/**/build/reports/
+
+  screenshots:
+    # White Wallet's screen previews drawn in Zap's design by its screenshots module, at the pinned White Wallet, and
+    # compared with the last render this repository kept (the Actions cache, by Zap and White Wallet commit). Never drawn
+    # twice for the same pair: the daily run stops there when neither moved. It fails only when a preview can't be
+    # drawn; what changed is in the job summary and the screenshots artifact (index.html).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The screenshots folder is called after the brand directory: this checkout's path.
+      OUT: white-wallet/screenshots/build/screenshots/check/brand
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: brand
+      - name: Pinned White Wallet
+        id: pin
+        run: echo "ref=$(tr -d '[:space:]' < brand/white-wallet.version)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: zapofnakamoto/white-wallet
+          ref: ${{ steps.pin.outputs.ref }}
+          path: white-wallet
+      - name: White Wallet's commit
+        id: ww
+        run: echo "sha=$(git -C white-wallet rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: The render before
+        id: before
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: screenshots-before
+          key: screenshots-zap-${{ github.sha }}-${{ steps.ww.outputs.sha }}
+          # The newest render kept, whichever commits it was drawn at.
+          restore-keys: screenshots-zap-
+      - name: Nothing moved
+        if: steps.before.outputs.cache-hit == 'true'
+        run: echo "Zap ${{ github.sha }} with White Wallet ${{ steps.ww.outputs.sha }} was drawn already." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        if: steps.before.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        if: steps.before.outputs.cache-hit != 'true'
+      - name: Draw the previews
+        if: steps.before.outputs.cache-hit != 'true'
+        working-directory: white-wallet
+        run: ./gradlew :screenshots:renderScreenshots -Pscreenshots=check -PbrandDir="$GITHUB_WORKSPACE/brand"
+      - name: What changed
+        if: steps.before.outputs.cache-hit != 'true'
+        run: |
+          rm -rf "$OUT/previous"
+          if [[ -d screenshots-before ]]; then cp -r screenshots-before "$OUT/previous"; fi
+          white-wallet/dev/screenshots.py "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' "$OUT/changed.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep this render for the next run
+        if: steps.before.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        run: rm -rf screenshots-before && cp -r "$OUT/current" screenshots-before
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.before.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        with:
+          path: screenshots-before
+          key: screenshots-zap-${{ github.sha }}-${{ steps.ww.outputs.sha }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.before.outputs.cache-hit != 'true'
+        with:
+          name: screenshots
+          retention-days: 7
+          if-no-files-found: ignore
+          path: ${{ env.OUT }}/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.before.outputs.cache-hit != 'true' && hashFiles(format('{0}/diff/*.png', env.OUT)) != ''
+        with:
+          name: screenshots-changed
+          retention-days: 7
+          path: |
+            ${{ env.OUT }}/diff/
+            ${{ env.OUT }}/changed.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: screenshots-reports
+          retention-days: 7
+          path: white-wallet/screenshots/build/reports/

@@ -62,8 +62,13 @@ just emulator   # the same on the running emulator
 just run        # the same on a chosen device (ANDROID_SERIAL=<id>)
 just build      # only the debug APK
 just release    # the release APK (signed with keystore.properties or WW_KEYSTORE*, see below)
-just check      # brand check and release build, as CI does
+just check      # brand check, release build and the small set of screenshots, as CI does
+just screenshots  # every screen preview in Zap's design, and what changed since the last run
 ```
+
+`just screenshots` draws White Wallet's screen previews with Zap's resources, design and `brand.properties` (light and
+dark, a large font, German; success screens also 600 ms in, while the celebration runs) and prints where its page is,
+in the White Wallet checkout. Run it after changing the design, and before and after moving the pin.
 
 In Android Studio (or IntelliJ), the shared run configurations in `.run/` do the same: "Run on device"
 (`just phone`) and "Run on emulator" (`just emulator`).
@@ -91,7 +96,10 @@ Everything that ships is decided here; CI only carries it out.
   locally `just phone` with `../white-wallet` on main (`just checkout`). Nothing can be released meanwhile: the
   version check refuses a new `app.version.name` while the pin isn't a tag. White Wallet's next release ends it: its
   update pull request moves the pin to that tag (and raises the minor).
-- **CI** (`ci.yml`) builds and checks every pull request against the pinned White Wallet. Changes can wait on main
+- **CI** (`ci.yml`) builds and checks every pull request against the pinned White Wallet, and draws the small set of
+  screenshots, compared with the last render it kept (the Actions cache); daily too, since White Wallet's main moves
+  without a Zap commit, doing nothing when neither moved. What changed is in the job summary and the `screenshots`
+  artifact (7 days). Changes can wait on main
   unreleased: while `app.version.name` is a released one, a push is no release (and `app.version.code` must stay that
   release's). A new `app.version.name` needs a higher `app.version.code` and its `CHANGELOG.md` section.
 - **Release** (`release.yml`): every push to main whose `v<versionName>` tag doesn't exist yet is released: the signed

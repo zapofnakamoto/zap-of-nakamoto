@@ -51,11 +51,18 @@ emulator: pinned-check
     esac
     ANDROID_SERIAL="${emulators[0]}" just -f {{ ww }}/justfile run {{ brand }}
 
-# What CI checks: no brand values in White Wallet's code, and the release build with lint
+# What CI checks: no brand values in White Wallet's code, the release build with lint, and the small set of screenshots
 [group('checks')]
 check: pinned-check
     {{ ww }}/dev/check-brand.sh {{ brand }}
     {{ ww }}/gradlew -p {{ ww }} :app:assembleRelease :app:lintDebug -PbrandDir={{ brand }}
+    {{ ww }}/gradlew -p {{ ww }} -q :screenshots:renderScreenshots -Pscreenshots=check -PbrandDir={{ brand }}
+    {{ ww }}/dev/screenshots.py {{ ww }}/screenshots/build/screenshots/check/"$(basename {{ brand }})"
+
+# Every screen preview drawn in Zap's design, and what changed since the last time (see the index.html it prints)
+[group('checks')]
+screenshots: pinned-check
+    just -f {{ ww }}/justfile screenshots {{ brand }}
 
 # Delete build outputs (they live in the White Wallet checkout)
 [group('housekeeping')]
