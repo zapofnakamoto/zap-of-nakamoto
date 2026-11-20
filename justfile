@@ -57,7 +57,7 @@ check: pinned-check
     {{ ww }}/dev/check-brand.sh {{ brand }}
     {{ ww }}/gradlew -p {{ ww }} :app:assembleRelease :app:lintDebug -PbrandDir={{ brand }}
     {{ ww }}/gradlew -p {{ ww }} -q :screenshots:renderScreenshots -Pscreenshots=check -PbrandDir={{ brand }}
-    {{ ww }}/dev/screenshots.py {{ ww }}/screenshots/build/screenshots/check/"$(basename {{ brand }})"
+    {{ ww }}/dev/screenshots.py {{ ww }}/screenshots/build/screenshots/check/"$(basename {{ brand }})" --render {{ ww }}/screenshots/build/screenshots/render
 
 # Every screen preview drawn in Zap's design, and what changed since the last time (see the index.html it prints)
 [group('checks')]

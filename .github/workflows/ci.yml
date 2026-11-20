@@ -14,7 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # The daily run has a group of its own, so it never cancels a push's checks (or they it).
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'schedule' && 'schedule' || 'change' }}
   cancel-in-progress: true
 
 jobs:
@@ -105,10 +106,10 @@ jobs:
         run: ./gradlew :screenshots:renderScreenshots -Pscreenshots=check -PbrandDir="$GITHUB_WORKSPACE/brand"
       - name: What changed
         if: steps.before.outputs.cache-hit != 'true'
+        shell: bash
         run: |
-          rm -rf "$OUT/previous"
-          if [[ -d screenshots-before ]]; then cp -r screenshots-before "$OUT/previous"; fi
-          white-wallet/dev/screenshots.py "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Compared with: ${{ steps.before.outputs.cache-matched-key || 'nothing' }}" >> "$GITHUB_STEP_SUMMARY"
+          white-wallet/dev/screenshots.py "$OUT" --render white-wallet/screenshots/build/screenshots/render --previous screenshots-before | tee -a "$GITHUB_STEP_SUMMARY"
           sed 's/^/- /' "$OUT/changed.txt" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep this render for the next run

@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
 import kotlin.math.PI
 import kotlin.math.sin
@@ -72,7 +73,10 @@ internal fun ZapMark(
     settleFirst: Boolean = false,
     color: Color = MaterialTheme.colorScheme.primary,
 ) {
-    val motion = remember { MarkMotion(settleFirst) }
+    // In a preview or a screenshot (inspection mode) the random moments come from a fixed seed, so the same code draws the same mark.
+    val inspecting = LocalInspectionMode.current
+    val random = remember(inspecting) { if (inspecting) Random(0) else Random.Default }
+    val motion = remember { MarkMotion(settleFirst, random) }
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     motion.reduceMotion = reduceMotion
@@ -103,9 +107,9 @@ internal fun ZapMark(
     LaunchedEffect(reduceMotion) {
         if (reduceMotion) return@LaunchedEffect
         while (true) {
-            delay(2_600L + Random.nextLong(800))
+            delay(2_600L + random.nextLong(800))
             motion.blink()
-            if (Random.nextInt(5) == 0) {
+            if (random.nextInt(5) == 0) {
                 delay(120)
                 motion.blink()
             }
@@ -116,8 +120,8 @@ internal fun ZapMark(
     LaunchedEffect(status, reduceMotion) {
         if (status != WalletStatus.Idle || reduceMotion) return@LaunchedEffect
         while (true) {
-            delay(10_000L + Random.nextLong(10_000))
-            motion.glance(side = if (Random.nextBoolean()) 1f else -1f, lift = if (Random.nextBoolean()) 1f else -1f)
+            delay(10_000L + random.nextLong(10_000))
+            motion.glance(side = if (random.nextBoolean()) 1f else -1f, lift = if (random.nextBoolean()) 1f else -1f)
         }
     }
     // Waiting breathes slowly.
@@ -272,8 +276,11 @@ private val RISE = CubicBezierEasing(0.5f, 0f, 0.7f, 0.4f)
 
 private fun lerp(a: Float, b: Float, t: Float) = a + (b - a) * t
 
-/** The mark's moving parts, and the motions of DESIGN.md that drive them; the first status without its motion with [settleNext]. */
-private class MarkMotion(private var settleNext: Boolean) {
+/**
+ * The mark's moving parts, and the motions of DESIGN.md that drive them; the first status without its motion with [settleNext]; the
+ * random moments drawn from [random].
+ */
+private class MarkMotion(private var settleNext: Boolean, private val random: Random) {
     var reduceMotion = false
 
     /** On a success screen: a payment that went out ends happy, not calm. */
@@ -357,9 +364,9 @@ private class MarkMotion(private var settleNext: Boolean) {
     suspend fun glance(side: Float, lift: Float) {
         if (face != Face.Rest) return
         val eyes = Offset(2.5f * side, lift)
-        turn(0f, 1f, eyes, side, millis = 240 + Random.nextInt(100))
-        delay(700L + Random.nextLong(600))
-        turn(1f, 0f, eyes, side, millis = 280 + Random.nextInt(100))
+        turn(0f, 1f, eyes, side, millis = 240 + random.nextInt(100))
+        delay(700L + random.nextLong(600))
+        turn(1f, 0f, eyes, side, millis = 280 + random.nextInt(100))
     }
 
     /** One way of a glance, from [from] to [to] of the way there: the eyes, then the mouth and the tilt after them. */
