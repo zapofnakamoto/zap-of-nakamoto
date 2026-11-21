@@ -13,6 +13,8 @@ only to try it out, with tiny amounts you could lose.
 
 - Adding a mint, a Lightning address or an account, and a scan for zaps that got through, end on a success screen
   with the smiling zap; it celebrates when money was found, and for every new address.
+- Setting Zap up ends on "Your wallet is ready", with your new address to copy or share, and the zap celebrates.
+  Before, a setup without an address opened the wallet without a word.
 
 ## [0.7.0]
 
