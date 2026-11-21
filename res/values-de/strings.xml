@@ -230,7 +230,7 @@
     <string name="money_change_body">Wähle die neue Haupt-Mint. Rechnungen werden dort erstellt, und „Alles verschieben“ sammelt deine Zaps dort. Deine Adressen bleiben, wo sie sind.</string>
     <string name="claim_melt_not_a_note">%1$s antwortet darauf nicht wie auf einen Zap; vielleicht ist es ein Auszahlungslink anderer Art. Er lässt sich stattdessen über Lightning empfangen, gegen eine Gebühr.</string>
     <string name="received_lightning_not_a_note">Seine Mint antwortet darauf nicht wie auf einen Zap, daher lässt er sich nur über Lightning empfangen, gegen eine Gebühr.</string>
-    <string name="onboarding_error_mint_without_key">Diese Mint veröffentlicht keinen Signaturschlüssel, daher kann deine Wallet nicht prüfen, ob ihre Zaps echt sind, oder bemerken, wenn sie ausgetauscht wird. Wähle eine andere Mint.</string>
+    <string name="onboarding_error_mint_without_key">Diese Mint zeigt ihren Signaturschlüssel nicht, daher kann sie nicht hinzugefügt werden. Ohne ihn kann deine Wallet nicht prüfen, ob ihre Zaps echt sind. Vielleicht ist er gleich wieder da; wenn nicht, wähle eine andere Mint.</string>
 
     <!-- Was ist neu, seit White Wallet die älteren Schlüssel nicht mehr kennt: Zaps eigene Versionsnummern -->
     <string name="release_note_old_keys_title">Zaps von vor Version 0.5</string>
