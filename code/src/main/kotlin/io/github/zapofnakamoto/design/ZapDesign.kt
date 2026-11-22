@@ -11,8 +11,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -198,8 +200,13 @@ private object ZapComponents : BrandComponents {
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         )
-        Button(params.onClick, modifier, enabled = params.enabled && !params.busy, shape = CircleShape, colors = colors) {
-            if (params.busy) CircularProgressIndicator(Modifier.size(20.dp), color = colors.contentColor, strokeWidth = 2.dp) else params.content(this)
+        // At work it keeps its label and its spark; White Wallet has locked it, and says when the spinner is due.
+        Button(params.onClick, modifier, enabled = params.enabled, shape = CircleShape, colors = colors) {
+            if (params.busy) {
+                CircularProgressIndicator(Modifier.size(18.dp), color = colors.contentColor, strokeWidth = 2.dp)
+                Spacer(Modifier.width(8.dp))
+            }
+            params.content(this)
         }
     }
 
