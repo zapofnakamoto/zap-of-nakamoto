@@ -73,12 +73,12 @@
         <item quantity="other">Your mint doesn\'t know %1$d of your zaps</item>
     </plurals>
     <plurals name="home_unknown_body">
-        <item quantity="one">%1$s isn\'t in your balance for now. Your wallet keeps the zap and asks the mint again by itself; once the mint knows it again, it\'s back.</item>
-        <item quantity="other">%1$s isn\'t in your balance for now. Your wallet keeps the zaps and asks the mint again by itself; once the mint knows them again, they\'re back.</item>
+        <item quantity="one">%1$s isn\'t in your balance for now. Your wallet keeps the zap and asks the mint again by itself; once the mint knows it again, you can spend it again.</item>
+        <item quantity="other">%1$s isn\'t in your balance for now. Your wallet keeps the zaps and asks the mint again by itself; once the mint knows them again, you can spend them again.</item>
     </plurals>
     <plurals name="home_unknown_body_hidden">
-        <item quantity="one">It isn\'t in your balance for now. Your wallet keeps the zap and asks the mint again by itself; once the mint knows it again, it\'s back.</item>
-        <item quantity="other">They aren\'t in your balance for now. Your wallet keeps the zaps and asks the mint again by itself; once the mint knows them again, they\'re back.</item>
+        <item quantity="one">It isn\'t in your balance for now. Your wallet keeps the zap and asks the mint again by itself; once the mint knows it again, you can spend it again.</item>
+        <item quantity="other">They aren\'t in your balance for now. Your wallet keeps the zaps and asks the mint again by itself; once the mint knows them again, you can spend them again.</item>
     </plurals>
     <plurals name="home_unknown_show">
         <item quantity="one">Show zap</item>
@@ -86,8 +86,8 @@
     </plurals>
     <string name="home_unknown_help_late">If the mint still doesn\'t know them, ask its operator, or archive them under Zaps.</string>
     <plurals name="notice_unknown_back">
-        <item quantity="one">A zap is back in your balance: the mint knows it again.</item>
-        <item quantity="other">%1$d zaps are back in your balance: the mint knows them again.</item>
+        <item quantity="one">The mint knows a zap again: you can spend it.</item>
+        <item quantity="other">The mint knows %1$d zaps again: you can spend them.</item>
     </plurals>
     <plurals name="notice_unknown_still">
         <item quantity="one">Asked just now: the mint still doesn\'t know your zap.</item>
@@ -152,7 +152,7 @@
         <item quantity="one">The mint refused to give back %1$d zap you handed out. Your wallet tries again by itself.</item>
         <item quantity="other">The mint refused to give back %1$d zaps you handed out. Your wallet tries again by itself.</item>
     </plurals>
-    <string name="notes_state_unknown_detail">The mint says it doesn\'t know this zap, so it isn\'t in your balance. Your wallet keeps it and asks the mint again by itself; once the mint knows it again, it\'s back in your balance.</string>
+    <string name="notes_state_unknown_detail">The mint says it doesn\'t know this zap, so it isn\'t in your balance. Your wallet keeps it and asks the mint again by itself; once the mint knows it again, you can spend it again.</string>
     <string name="notes_state_unknown_handed_out_detail">You handed this zap out, but the mint says it doesn\'t know it, so nobody can claim it yet. Your wallet asks the mint again by itself; once the mint knows it again, it waits to be claimed.</string>
     <plurals name="notes_archived_notes">
         <item quantity="one">%d zap its mint doesn\'t know</item>
@@ -163,8 +163,8 @@
         <item quantity="other">Moved %d zaps to the archive.</item>
     </plurals>
     <string name="archive_notes_title">Zaps</string>
-    <string name="archive_notes_hint">Their mint doesn\'t know these zaps. Your wallet still asks about them now and then; once the mint knows one again, it\'s back in your balance.</string>
-    <string name="archive_handed_out_hint">You handed these zaps out, but their mint doesn\'t know them. Your wallet still asks about them now and then; once the mint knows one again, it waits to be claimed, or comes back to your balance if you asked to take it back.</string>
+    <string name="archive_notes_hint">Their mint doesn\'t know these zaps. Your wallet still asks about them now and then; once the mint knows one again, you can spend it again.</string>
+    <string name="archive_handed_out_hint">You handed these zaps out, but their mint doesn\'t know them. Your wallet still asks about them now and then; once the mint knows one again, it waits to be claimed, or your wallet takes it back if you asked it to.</string>
     <string name="archive_note_remove_title">Remove this zap for good?</string>
     <string name="archive_note_remove_body">Its mint doesn\'t know it now. If the mint ever knows it again, “Scan for zaps” finds it with your recovery phrase.</string>
     <string name="notes_waiting_total">%1$s shared, not claimed yet</string>
