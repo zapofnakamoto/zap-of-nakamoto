@@ -82,7 +82,9 @@ object ZapDesign : BrandDesign {
             else -> null
         }
         when {
-            anchor == Anchor.ReceiveSuccess || anchor == Anchor.SendSuccess -> Celebration(context.status, context.reduceMotion)
+            // A claimed zap is money arriving, as a payment received.
+            anchor == Anchor.ReceiveSuccess || anchor == Anchor.SendSuccess || anchor == Anchor.NoteClaimed ->
+                Celebration(context.status, context.reduceMotion)
             // The other success screens: the celebration when money was found, a new address is ready or the wallet is (the end of its
             // setup), else the smiling zap, still.
             anchor in SUCCESS -> {
@@ -146,8 +148,14 @@ private fun Celebration(status: WalletStatus, reduceMotion: Boolean) {
     }
 }
 
-/** The success screens other than money moving: a mint, an address or an account added, a scan finished, a wallet's setup done. */
-private val SUCCESS = setOf(Anchor.MintAdded, Anchor.AddressAdded, Anchor.AccountCreated, Anchor.ScanDone, Anchor.WalletReady)
+/**
+ * The success screens other than payments: a mint, an address or an account added, a scan finished, a wallet's setup done, a mint's new
+ * key in use, a zap taken back, money moved, a new home mint, a backup done.
+ */
+private val SUCCESS = setOf(
+    Anchor.MintAdded, Anchor.AddressAdded, Anchor.AccountCreated, Anchor.ScanDone, Anchor.WalletReady,
+    Anchor.MintKeyAccepted, Anchor.NoteTakenBack, Anchor.MoneyMoved, Anchor.HomeChanged, Anchor.BackupDone,
+)
 
 /** Those that celebrate whether or not money was found. */
 private val CELEBRATED = setOf(Anchor.AddressAdded, Anchor.WalletReady)

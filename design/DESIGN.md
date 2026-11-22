@@ -136,8 +136,9 @@ and out of the float, so it never jumps when something else starts.
 **Celebration** (the success screens): bigger than Receive and Send, and the same on both. The mark (150 dp) ends
 Happy and hops twice. Twelve little bolts in spark, gold and the mark's colour burst out all around as it lands from a
 receive, or shoot up in a fan after it as it rises out on a send.
-The other success screens (a mint added, a new address, a new account, a scan that got through) celebrate the
-same way when money was found, and always for a new address. Otherwise the mark (150 dp) just turns Happy, still:
+A claimed zap celebrates as a payment received. The other success screens (a mint added, a new address, a new
+account, a scan that got through, a zap taken back, money moved, a new home mint, a mint's new key in use, a backup
+done) celebrate the same way when money was found, taken back or moved, and always for a new address. Otherwise the mark (150 dp) just turns Happy, still:
 a clean screen with the smiling zap.
 
 **Reduced motion:** all movement is skipped and only the face changes, instantly.

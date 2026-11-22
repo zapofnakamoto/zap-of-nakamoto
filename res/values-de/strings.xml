@@ -53,7 +53,9 @@
     <string name="activity_note_spent">Ausgegeben</string>
     <string name="note_waiting">Noch nicht eingelöst. Bis dahin kannst du ihn zurückholen.</string>
     <string name="note_unconfirmed">Die Mint wurde zu diesem Zap noch nicht gefragt. Deine Wallet fragt, sobald sie online ist.</string>
-    <string name="note_unknown_to_mint">Die Mint kennt diesen Zap nicht, deshalb funktioniert der Link vielleicht nicht.</string>
+    <string name="note_unknown_to_mint">Die Mint kennt diesen Zap gerade nicht, deshalb kann ihn noch niemand einlösen. Deine Wallet fragt die Mint von selbst wieder.</string>
+    <string name="note_unverified">Du hast diesen Zap entfernt, als die Mint ihn nicht kannte, deshalb ist nicht bekannt, ob er eingelöst wurde.</string>
+    <string name="note_take_back_when_known">Die Mint kennt diesen Zap gerade nicht. Deine Wallet holt ihn zurück, sobald die Mint ihn wieder kennt.</string>
     <string name="scan_unknown">Dieser QR-Code ist weder eine Zahlung noch ein Zap.</string>
     <string name="note_spent">Ausgegeben, meist vom Empfänger. Es kann auch ein anderes Gerät mit deiner Wiederherstellungsphrase gewesen sein.</string>
     <string name="note_reclaimed">Zurückgeholt. Die Bitcoin sind wieder in deinem Guthaben.</string>
@@ -126,7 +128,12 @@
         <item quantity="one">Die Mint kennt %1$d Zap nicht. Er ist beiseitegelegt, nicht in deinem Guthaben, und deine Wallet fragt von selbst wieder.</item>
         <item quantity="other">Die Mint kennt %1$d Zaps nicht. Sie sind beiseitegelegt, nicht in deinem Guthaben, und deine Wallet fragt von selbst wieder.</item>
     </plurals>
+    <plurals name="notes_checked_handed_out">
+        <item quantity="one">Die Mint kennt %1$d Zap, den du weitergegeben hast, wieder. Er wartet darauf, eingelöst zu werden.</item>
+        <item quantity="other">Die Mint kennt %1$d Zaps, die du weitergegeben hast, wieder. Sie warten darauf, eingelöst zu werden.</item>
+    </plurals>
     <string name="notes_state_unknown_detail">Die Mint sagt, sie kennt diesen Zap nicht, daher ist er nicht in deinem Guthaben. Deine Wallet behält ihn und fragt die Mint von selbst wieder; sobald die Mint ihn wieder kennt, ist er zurück in deinem Guthaben.</string>
+    <string name="notes_state_unknown_handed_out_detail">Du hast diesen Zap weitergegeben, aber die Mint sagt, sie kennt ihn nicht, daher kann ihn noch niemand einlösen. Deine Wallet fragt die Mint von selbst wieder; sobald die Mint ihn wieder kennt, wartet er darauf, eingelöst zu werden.</string>
     <plurals name="notes_archived_notes">
         <item quantity="one">%d Zap, den seine Mint nicht kennt</item>
         <item quantity="other">%d Zaps, die ihre Mint nicht kennt</item>
