@@ -18,7 +18,6 @@
 
     <!-- Scheine sind Zaps: was ankommt, was man weitergibt oder einlöst. Das Guthaben sind Bitcoin (design/DESIGN.md) -->
     <string name="send_create_note">Zap erstellen</string>
-    <string name="send_problem_key_changed">Der Signaturschlüssel der Mint passt nicht zu dem, den deine Wallet kennt. Es wird nichts dorthin gesendet, bis er wieder passt oder du in den Details der Mint einen neuen Schlüssel annimmst. Deine Bitcoin dort sind unverändert.</string>
     <string name="note_create_title">Als Zap senden</string>
     <string name="note_create_body">Erstelle einen Zap über einen Betrag und gib ihn als QR-Code oder Link weiter. Wer ihn bekommt, kann die Bitcoin in einer kompatiblen Wallet einlösen.</string>
     <string name="note_available">Du kannst einen Zap über bis zu %1$s erstellen.</string>
@@ -59,7 +58,6 @@
     <string name="note_spent">Ausgegeben, meist vom Empfänger. Es kann auch ein anderes Gerät mit deiner Wiederherstellungsphrase gewesen sein.</string>
     <string name="note_reclaimed">Zurückgeholt. Die Bitcoin sind wieder in deinem Guthaben.</string>
     <string name="note_reclaim_body">Die Bitcoin kommen zurück in dein Guthaben und dieser Code funktioniert nicht mehr. Wurde er schon ausgegeben, ändert sich nichts.</string>
-    <string name="home_key_changed_body">Es wird nichts dorthin gesendet, bis er wieder passt oder du in den Details der Mint einen neuen Schlüssel annimmst. Deine Bitcoin dort sind unverändert.</string>
     <plurals name="home_unknown_title">
         <item quantity="one">%2$s kennt %1$d deiner Zaps nicht</item>
         <item quantity="other">%2$s kennt %1$d deiner Zaps nicht</item>
@@ -92,7 +90,6 @@
     <string name="about_body">Eine Lightning-Wallet, die deine Bitcoin bei einer Mint deiner Wahl verwahrt. Deine Wiederherstellungsphrase bleibt auf diesem Gerät.</string>
     <string name="delete_what">Das entfernt dieses Konto von diesem Handy: seine Wiederherstellungsphrase, seine Bitcoin und seine Einstellungen. Andere Konten sind nicht betroffen.</string>
     <string name="mints_intro">Vertraue einer Mint anhand ihres Signaturschlüssels: Zaps von vertrauten Mints sind mit einem Haken markiert. Signiert eine Mint einmal mit einem anderen Schlüssel, ist sie nicht mehr vertraut, bis du ihren neuen Schlüssel annimmst.</string>
-    <string name="mint_key_changed">Der Signaturschlüssel von %1$s passt nicht zu dem, den deine Wallet kennt. Dort wird nichts gesendet und keine Rechnung erstellt, bis er wieder passt oder du einen neuen Schlüssel annimmst. Zahlungen an deine Adressen dort warten bis dahin. Deine Bitcoin dort sind unverändert.</string>
     <string name="mint_key_accept_body">Tu das nur, wenn du weißt, warum %1$s den Schlüssel geändert hat, etwa weil der Betreiber es angekündigt hat. Antwortet jemand anderes an ihrer Stelle, können deine Bitcoin dort und alles, was du dorthin sendest, verloren gehen.</string>
     <string name="addresses_watch_only_hint">Damit kann eine andere App die Bitcoin sehen, die an diese Adresse gezahlt wurden, aber nie ausgeben.</string>
     <string name="mint_invalid">Antwortet, kann aber keine Bitcoin verwahren</string>
@@ -159,7 +156,6 @@
     <string name="notes_problem_invalid_amount">Dieser Zap ist zu klein zum Teilen, oder der Betrag passt nicht.</string>
     <string name="notes_problem_same_mint">Die Zaps sind schon dort.</string>
     <string name="notes_problem_mint_invalid">Diese Adresse kann keine Bitcoin verwahren.</string>
-    <string name="notes_problem_key_changed">Der Signaturschlüssel der Mint passt nicht zu dem, den deine Wallet kennt. Es wird nichts dorthin gesendet, bis er wieder passt oder du in den Details der Mint einen neuen Schlüssel annimmst. Deine Bitcoin dort sind unverändert.</string>
 
     <!-- Beta bis 1.0.0 (README.md) -->
     <string name="release_notice_beta">Diese App ist bis Version 1.0.0 eine Beta: Updates können ändern, wie sie funktioniert, und Fehler können dich kosten, was darin ist. Probier sie nur aus, mit kleinsten Beträgen, die du verlieren könntest.</string>

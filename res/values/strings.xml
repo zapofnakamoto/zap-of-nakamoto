@@ -22,7 +22,6 @@
 
     <!-- Notes are zaps: what arrives, what you hand over or claim. Your balance is bitcoin (design/DESIGN.md) -->
     <string name="send_create_note">Create a zap</string>
-    <string name="send_problem_key_changed">The signing key of the mint doesn\'t match the one your wallet knows. Nothing is sent there until it matches again, or you accept a new key in the mint\'s details. Your bitcoin there is unchanged.</string>
     <string name="note_create_title">Send as a zap</string>
     <string name="note_create_body">Make a zap worth an amount and hand it over as a QR code or link. Whoever gets it can claim the bitcoin in a compatible wallet.</string>
     <string name="note_available">You can make a zap of up to %1$s.</string>
@@ -63,7 +62,6 @@
     <string name="note_spent">Spent, usually by the recipient. It could also have been another device with your recovery phrase.</string>
     <string name="note_reclaimed">Taken back. The bitcoin is in your balance again.</string>
     <string name="note_reclaim_body">The bitcoin returns to your balance and this code stops working. If it\'s already been spent, nothing changes.</string>
-    <string name="home_key_changed_body">Nothing is sent there until it matches again, or you accept a new key in the mint\'s details. Your bitcoin there is unchanged.</string>
     <plurals name="home_unknown_title">
         <item quantity="one">%2$s doesn\'t know %1$d of your zaps</item>
         <item quantity="other">%2$s doesn\'t know %1$d of your zaps</item>
@@ -96,7 +94,6 @@
     <string name="about_body">A Lightning wallet that keeps your bitcoin with a mint you choose. Your recovery phrase stays on this device.</string>
     <string name="delete_what">This removes this account from this phone: its recovery phrase, its bitcoin and its settings. Other accounts are not affected.</string>
     <string name="mints_intro">Trust a mint by its signing key: zaps from trusted mints are marked with a check. If a mint ever signs with a different key, it is no longer trusted until you accept its new key.</string>
-    <string name="mint_key_changed">The signing key of %1$s doesn\'t match the one your wallet knows. Nothing is sent there and no invoice is created there until it matches again, or you accept a new key. Payments to your addresses there wait until then. Your bitcoin there is unchanged.</string>
     <string name="mint_key_accept_body">Only do this if you know why %1$s changed its key, for example because its operator announced it. If someone else is answering in its place, your bitcoin there and anything you send can be lost.</string>
     <string name="addresses_watch_only_hint">Lets another app see the bitcoin paid to this address, but never spend it.</string>
     <string name="mint_invalid">Answers, but can\'t hold bitcoin</string>
@@ -163,7 +160,6 @@
     <string name="notes_problem_invalid_amount">This zap is too small to split, or the amount doesn\'t fit.</string>
     <string name="notes_problem_same_mint">The zaps are already there.</string>
     <string name="notes_problem_mint_invalid">That address can\'t hold bitcoin.</string>
-    <string name="notes_problem_key_changed">The signing key of the mint doesn\'t match the one your wallet knows. Nothing is sent there until it matches again, or you accept a new key in the mint\'s details. Your bitcoin there is unchanged.</string>
 
     <!-- Beta until 1.0.0 (README.md) -->
     <string name="release_notice_beta">This app is a beta until version 1.0.0: updates may change how it works, and bugs can cost you what\'s in it. Only try it out, with tiny amounts you could lose.</string>
