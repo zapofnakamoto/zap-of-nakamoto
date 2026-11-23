@@ -27,8 +27,7 @@
     <string name="note_qr_description">QR-Code des Zaps</string>
     <string name="note_uncertified">Der Betrag dieses Zaps ist nicht zertifiziert.</string>
     <string name="note_share_title">Zap teilen</string>
-    <string name="note_reclaim_title">Diesen Zap zurückholen?</string>
-    <string name="note_already_spent">Zu spät: Dieser Zap wurde schon ausgegeben.</string>
+    <string name="note_reclaim_title">Diesen Zap selbst einlösen?</string>
     <string name="note_not_found">Dieser Zap ist nicht in diesem Konto.</string>
     <string name="claim_title">Zap einlösen</string>
     <string name="claim_input">Link eines Zaps einfügen</string>
@@ -37,11 +36,10 @@
     <string name="claim_invalid">Kein gültiger Zap: %1$s</string>
     <string name="claim_spent">Dieser Zap wurde bereits eingelöst.</string>
     <string name="claim_mint_refused">Die Mint nimmt diesen Zap gerade nicht an.</string>
-    <string name="claim_mint_refused_reason">Die Mint nimmt diesen Zap gerade nicht an. Ihre Antwort: %1$s</string>
     <string name="claim_in_wallet">Dieser Zap ist bereits in deiner Wallet.</string>
     <string name="claim_own_shared">Du hast diesen Zap weitergegeben, und niemand hat ihn bisher eingelöst.</string>
-    <string name="claim_own_offline">Du hast diesen Zap weitergegeben. Die Mint ist gerade nicht erreichbar, darum lässt er sich noch nicht zurückholen.</string>
-    <string name="claim_own_phone_offline">Du hast diesen Zap weitergegeben. Du bist offline, darum lässt er sich noch nicht zurückholen.</string>
+    <string name="claim_own_offline">Du hast diesen Zap weitergegeben. Die Mint antwortet gerade nicht, darum kannst du ihn noch nicht selbst einlösen.</string>
+    <string name="claim_own_phone_offline">Du hast diesen Zap weitergegeben. Du bist offline, darum kannst du ihn noch nicht selbst einlösen.</string>
     <string name="claim_other_mint">Dieser Zap liegt bei %1$s und bleibt dort.</string>
     <string name="claim_not_spendable">Dieser Link öffnet den Zap nicht, den er nennt; er lässt sich nicht einlösen.</string>
     <string name="claim_other_paths">Dieser Zap lässt sich auch auf anderem Weg ausgeben; jemand anderes kann ihn also nehmen, bevor du ihn einlöst.</string>
@@ -49,17 +47,16 @@
     <string name="activity_claimed">Zap eingelöst</string>
     <string name="activity_sent_note">Zap verschickt</string>
     <!-- Ein Zap wird eingelöst, wie bei White Wallet; was er ist, sind Bitcoin -->
-    <string name="activity_note_waiting">Noch nicht eingelöst</string>
     <string name="activity_note_spent">Ausgegeben</string>
-    <string name="note_waiting">Noch nicht eingelöst. Bis dahin kannst du ihn zurückholen.</string>
+    <string name="note_waiting">Noch nicht eingelöst. Bis dahin kannst du ihn selbst einlösen.</string>
     <string name="note_unconfirmed">Die Mint wurde zu diesem Zap noch nicht gefragt. Deine Wallet fragt, sobald sie online ist.</string>
     <string name="note_unknown_to_mint">Die Mint kennt diesen Zap gerade nicht, deshalb kann ihn noch niemand einlösen. Deine Wallet fragt die Mint von selbst wieder.</string>
     <string name="note_unverified">Du hast diesen Zap entfernt, als die Mint ihn nicht kannte, deshalb ist nicht bekannt, ob er eingelöst wurde.</string>
-    <string name="note_take_back_when_known">Die Mint kennt diesen Zap gerade nicht. Deine Wallet holt ihn zurück, sobald die Mint ihn wieder kennt.</string>
+    <string name="note_take_back_when_known">Die Mint kennt diesen Zap gerade nicht. Deine Wallet löst ihn ein, sobald die Mint ihn wieder kennt.</string>
     <string name="scan_unknown">Dieser QR-Code ist weder eine Zahlung noch ein Zap.</string>
     <string name="note_spent">Ausgegeben, meist vom Empfänger. Es kann auch ein anderes Gerät mit deiner Wiederherstellungsphrase gewesen sein.</string>
-    <string name="note_reclaimed">Zurückgeholt. Die Bitcoin sind wieder in deinem Guthaben.</string>
-    <string name="note_reclaim_body">Die Bitcoin kommen zurück in dein Guthaben und dieser Code funktioniert nicht mehr. Wurde er schon ausgegeben, ändert sich nichts.</string>
+    <string name="note_reclaimed">Du hast ihn selbst eingelöst. Du kannst ihn wieder ausgeben.</string>
+    <string name="note_reclaim_body">Sein QR-Code und Link funktionieren dann nicht mehr. Hat ihn schon jemand eingelöst, ändert sich nichts.</string>
     <plurals name="home_unknown_title">
         <item quantity="one">%2$s kennt %1$d deiner Zaps nicht</item>
         <item quantity="other">%2$s kennt %1$d deiner Zaps nicht</item>
@@ -113,8 +110,8 @@
         <item quantity="one">%1$d Zap ausgewählt · %2$s</item>
         <item quantity="other">%1$d Zaps ausgewählt · %2$s</item>
     </plurals>
-    <string name="notes_share_hint">Gibt den ganzen Zap als QR-Code weiter. Er ist nicht mehr in deinem Guthaben, bis ihn jemand einlöst oder du ihn zurückholst.</string>
-    <string name="notes_share_hint_split">Gibt den ganzen Zap als QR-Code weiter. Er ist nicht mehr in deinem Guthaben, bis ihn jemand einlöst oder du ihn zurückholst. Um nur einen Teil zu geben, teile ihn zuerst auf.</string>
+    <string name="notes_share_hint">Gibt den ganzen Zap als QR-Code weiter. Er ist nicht mehr in deinem Guthaben, bis ihn jemand einlöst oder du ihn selbst einlöst.</string>
+    <string name="notes_share_hint_split">Gibt den ganzen Zap als QR-Code weiter. Er ist nicht mehr in deinem Guthaben, bis ihn jemand einlöst oder du ihn selbst einlöst. Um nur einen Teil zu geben, teile ihn zuerst auf.</string>
     <string name="notes_renew_hint">Erneuern gibt dem Zap einen neuen Schlüssel, zum Beispiel wenn du seinen QR-Code versehentlich jemandem gezeigt hast.</string>
     <plurals name="notes_checked_ok">
         <item quantity="one">%1$d Zap geprüft: noch da.</item>
@@ -124,7 +121,7 @@
         <item quantity="one">%1$d Zap ist nicht mehr da: Er wurde woanders ausgegeben, zum Beispiel mit dieser Wiederherstellungsphrase auf einem anderen Handy.</item>
         <item quantity="other">%1$d Zaps sind nicht mehr da: Sie wurden woanders ausgegeben, zum Beispiel mit dieser Wiederherstellungsphrase auf einem anderen Handy.</item>
     </plurals>
-    <string name="notes_already_spent">Dieser Zap war schon ausgegeben und wurde daher nicht weitergegeben. Er ist nicht mehr in deinem Guthaben.</string>
+    <string name="notes_already_spent">Dieser Zap wurde schon ausgegeben, deshalb wurde er nicht weitergegeben. Er ist nicht mehr in deinem Guthaben.</string>
     <plurals name="notes_checked_unknown">
         <item quantity="one">Die Mint kennt %1$d Zap nicht. Er ist beiseitegelegt, nicht in deinem Guthaben, und deine Wallet fragt von selbst wieder.</item>
         <item quantity="other">Die Mint kennt %1$d Zaps nicht. Sie sind beiseitegelegt, nicht in deinem Guthaben, und deine Wallet fragt von selbst wieder.</item>
@@ -142,12 +139,12 @@
         <item quantity="other">Die Mint kennt %1$d Zaps, die du weitergegeben hast, nicht, deshalb kann sie noch niemand einlösen. Deine Wallet fragt von selbst wieder.</item>
     </plurals>
     <plurals name="notes_checked_taken_back">
-        <item quantity="one">%1$d Zap, den du weitergegeben hast, ist zurück in deinem Guthaben.</item>
-        <item quantity="other">%1$d Zaps, die du weitergegeben hast, sind zurück in deinem Guthaben.</item>
+        <item quantity="one">Deine Wallet hat %1$d Zap, den du weitergegeben hast, wie gewünscht selbst eingelöst. Du kannst ihn wieder ausgeben.</item>
+        <item quantity="other">Deine Wallet hat %1$d Zaps, die du weitergegeben hast, wie gewünscht selbst eingelöst. Du kannst sie wieder ausgeben.</item>
     </plurals>
     <plurals name="notes_checked_take_back_refused">
-        <item quantity="one">Die Mint hat %1$d Zap, den du weitergegeben hast, nicht zurückgegeben. Deine Wallet versucht es von selbst wieder.</item>
-        <item quantity="other">Die Mint hat %1$d Zaps, die du weitergegeben hast, nicht zurückgegeben. Deine Wallet versucht es von selbst wieder.</item>
+        <item quantity="one">Die Mint hat abgelehnt, dass deine Wallet %1$d Zap, den du weitergegeben hast, selbst einlöst. Deine Wallet fragt beim nächsten Aktualisieren erneut.</item>
+        <item quantity="other">Die Mint hat abgelehnt, dass deine Wallet %1$d Zaps, die du weitergegeben hast, selbst einlöst. Deine Wallet fragt beim nächsten Aktualisieren erneut.</item>
     </plurals>
     <string name="notes_state_unknown_detail">Die Mint sagt, sie kennt diesen Zap nicht, daher ist er nicht in deinem Guthaben. Deine Wallet behält ihn und fragt die Mint von selbst wieder; sobald die Mint ihn wieder kennt, kannst du ihn wieder ausgeben.</string>
     <string name="notes_state_unknown_handed_out_detail">Du hast diesen Zap weitergegeben, aber die Mint sagt, sie kennt ihn nicht, daher kann ihn noch niemand einlösen. Deine Wallet fragt die Mint von selbst wieder; sobald die Mint ihn wieder kennt, wartet er darauf, eingelöst zu werden.</string>
@@ -161,11 +158,9 @@
     </plurals>
     <string name="archive_notes_title">Zaps</string>
     <string name="archive_notes_hint">Ihre Mint kennt diese Zaps nicht. Deine Wallet fragt weiter ab und zu nach ihnen; sobald die Mint einen wieder kennt, kannst du ihn wieder ausgeben.</string>
-    <string name="archive_handed_out_hint">Du hast diese Zaps weitergegeben, aber ihre Mint kennt sie nicht. Deine Wallet fragt weiter ab und zu nach ihnen; sobald die Mint einen wieder kennt, wartet er darauf, eingelöst zu werden, oder deine Wallet holt ihn zurück, wenn du das wolltest.</string>
+    <string name="archive_handed_out_hint">Du hast diese Zaps weitergegeben, aber ihre Mint kennt sie nicht. Deine Wallet fragt weiter ab und zu nach ihnen; sobald die Mint einen wieder kennt, wartet er darauf, eingelöst zu werden, oder deine Wallet löst ihn selbst ein, wenn du das wolltest.</string>
     <string name="archive_note_remove_title">Diesen Zap endgültig entfernen?</string>
     <string name="archive_note_remove_body">Seine Mint kennt ihn gerade nicht. Kennt sie ihn je wieder, findet ihn „Nach Zaps suchen“ mit deiner Wiederherstellungsphrase.</string>
-    <string name="notes_waiting_total">%1$s weitergegeben, noch nicht eingelöst</string>
-    <string name="notes_shared_title">Weitergegeben, noch nicht eingelöst</string>
     <string name="notes_empty">Noch keine Zaps. Bitcoin, die du empfängst, werden als Zaps gehalten und erscheinen hier.</string>
     <string name="notes_strategy_warning">„%1$s“ ist an und ordnet deine Zaps bei jedem Aktualisieren neu.</string>
     <string name="notes_combined">Zu einem Zap über %1$s zusammengelegt.</string>

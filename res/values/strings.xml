@@ -31,8 +31,7 @@
     <string name="note_qr_description">QR code of the zap</string>
     <string name="note_uncertified">The amount of this zap isn\'t certified.</string>
     <string name="note_share_title">Share zap</string>
-    <string name="note_reclaim_title">Take this zap back?</string>
-    <string name="note_already_spent">Too late: this zap has already been spent.</string>
+    <string name="note_reclaim_title">Claim this zap yourself?</string>
     <string name="note_not_found">This zap isn\'t in this account.</string>
     <string name="claim_title">Claim a zap</string>
     <string name="claim_input">Paste a zap link</string>
@@ -41,11 +40,10 @@
     <string name="claim_invalid">Not a valid zap: %1$s</string>
     <string name="claim_spent">This zap has already been claimed.</string>
     <string name="claim_mint_refused">The mint doesn\'t accept this zap right now.</string>
-    <string name="claim_mint_refused_reason">The mint doesn\'t accept this zap right now. Its answer: %1$s</string>
     <string name="claim_in_wallet">This zap is already in your wallet.</string>
     <string name="claim_own_shared">You handed out this zap, and nobody has claimed it yet.</string>
-    <string name="claim_own_offline">You handed out this zap. Its mint can\'t be reached right now, so it can\'t be taken back yet.</string>
-    <string name="claim_own_phone_offline">You handed out this zap. You\'re offline, so it can\'t be taken back yet.</string>
+    <string name="claim_own_offline">You handed out this zap. Its mint isn\'t answering right now, so you can\'t claim it yourself yet.</string>
+    <string name="claim_own_phone_offline">You handed out this zap. You\'re offline, so you can\'t claim it yourself yet.</string>
     <string name="claim_other_mint">This zap is held by %1$s and stays there.</string>
     <string name="claim_not_spendable">This link doesn\'t unlock the zap it names, so it can\'t be claimed.</string>
     <string name="claim_other_paths">This zap can also be spent another way, so someone else may take it before you claim it.</string>
@@ -53,17 +51,16 @@
     <string name="activity_claimed">Claimed a zap</string>
     <string name="activity_sent_note">Sent a zap</string>
     <!-- A zap is claimed, never redeemed -->
-    <string name="activity_note_waiting">Not claimed yet</string>
     <string name="activity_note_spent">Spent</string>
-    <string name="note_waiting">Not claimed yet. You can take it back until then.</string>
+    <string name="note_waiting">Not claimed yet. Until then, you can claim it yourself.</string>
     <string name="note_unconfirmed">Its mint hasn\'t been asked about this zap yet. Your wallet asks once it\'s online.</string>
     <string name="note_unknown_to_mint">Its mint doesn\'t know this zap right now, so nobody can claim it yet. Your wallet asks the mint again by itself.</string>
     <string name="note_unverified">You removed this zap while its mint didn\'t know it, so it isn\'t known whether it was claimed.</string>
-    <string name="note_take_back_when_known">Its mint doesn\'t know this zap right now. Your wallet takes it back as soon as the mint knows it again.</string>
+    <string name="note_take_back_when_known">Its mint doesn\'t know this zap right now. Your wallet claims it as soon as the mint knows it again.</string>
     <string name="scan_unknown">This QR code isn\'t a payment or a zap.</string>
     <string name="note_spent">Spent, usually by the recipient. It could also have been another device with your recovery phrase.</string>
-    <string name="note_reclaimed">Taken back. The bitcoin is in your balance again.</string>
-    <string name="note_reclaim_body">The bitcoin returns to your balance and this code stops working. If it\'s already been spent, nothing changes.</string>
+    <string name="note_reclaimed">You claimed it yourself. You can spend it again.</string>
+    <string name="note_reclaim_body">Its QR code and link stop working. If someone already claimed it, nothing changes.</string>
     <plurals name="home_unknown_title">
         <item quantity="one">%2$s doesn\'t know %1$d of your zaps</item>
         <item quantity="other">%2$s doesn\'t know %1$d of your zaps</item>
@@ -117,8 +114,8 @@
         <item quantity="one">%1$d zap selected · %2$s</item>
         <item quantity="other">%1$d zaps selected · %2$s</item>
     </plurals>
-    <string name="notes_share_hint">Hands out the whole zap as a QR code. It leaves your balance until someone claims it or you take it back.</string>
-    <string name="notes_share_hint_split">Hands out the whole zap as a QR code. It leaves your balance until someone claims it or you take it back. To give part of it, split it first.</string>
+    <string name="notes_share_hint">Hands out the whole zap as a QR code. It leaves your balance until someone claims it, or you claim it yourself.</string>
+    <string name="notes_share_hint_split">Hands out the whole zap as a QR code. It leaves your balance until someone claims it, or you claim it yourself. To give part of it, split it first.</string>
     <string name="notes_renew_hint">Renew gives the zap a fresh key, for example after you showed its QR code to someone by mistake.</string>
     <plurals name="notes_checked_ok">
         <item quantity="one">Checked %1$d zap: still there.</item>
@@ -128,7 +125,7 @@
         <item quantity="one">%1$d zap is no longer there: it was spent elsewhere, for example with this recovery phrase on another phone.</item>
         <item quantity="other">%1$d zaps are no longer there: they were spent elsewhere, for example with this recovery phrase on another phone.</item>
     </plurals>
-    <string name="notes_already_spent">This zap was already spent, so it wasn\'t handed out. It\'s no longer in your balance.</string>
+    <string name="notes_already_spent">This zap has already been spent, so it wasn\'t handed out. It\'s no longer in your balance.</string>
     <plurals name="notes_checked_unknown">
         <item quantity="one">The mint doesn\'t know %1$d zap. It\'s set aside, out of your balance, and your wallet asks again by itself.</item>
         <item quantity="other">The mint doesn\'t know %1$d zaps. They\'re set aside, out of your balance, and your wallet asks again by itself.</item>
@@ -146,12 +143,12 @@
         <item quantity="other">The mint doesn\'t know %1$d zaps you handed out, so nobody can claim them yet. Your wallet asks again by itself.</item>
     </plurals>
     <plurals name="notes_checked_taken_back">
-        <item quantity="one">%1$d zap you handed out was taken back into your balance.</item>
-        <item quantity="other">%1$d zaps you handed out were taken back into your balance.</item>
+        <item quantity="one">Your wallet claimed %1$d zap you handed out, as you asked. You can spend it again.</item>
+        <item quantity="other">Your wallet claimed %1$d zaps you handed out, as you asked. You can spend them again.</item>
     </plurals>
     <plurals name="notes_checked_take_back_refused">
-        <item quantity="one">The mint refused to give back %1$d zap you handed out. Your wallet tries again by itself.</item>
-        <item quantity="other">The mint refused to give back %1$d zaps you handed out. Your wallet tries again by itself.</item>
+        <item quantity="one">The mint refused your wallet\'s claim of %1$d zap you handed out. Your wallet asks again on the next refresh.</item>
+        <item quantity="other">The mint refused your wallet\'s claim of %1$d zaps you handed out. Your wallet asks again on the next refresh.</item>
     </plurals>
     <string name="notes_state_unknown_detail">The mint says it doesn\'t know this zap, so it isn\'t in your balance. Your wallet keeps it and asks the mint again by itself; once the mint knows it again, you can spend it again.</string>
     <string name="notes_state_unknown_handed_out_detail">You handed this zap out, but the mint says it doesn\'t know it, so nobody can claim it yet. Your wallet asks the mint again by itself; once the mint knows it again, it waits to be claimed.</string>
@@ -165,11 +162,9 @@
     </plurals>
     <string name="archive_notes_title">Zaps</string>
     <string name="archive_notes_hint">Their mint doesn\'t know these zaps. Your wallet still asks about them now and then; once the mint knows one again, you can spend it again.</string>
-    <string name="archive_handed_out_hint">You handed these zaps out, but their mint doesn\'t know them. Your wallet still asks about them now and then; once the mint knows one again, it waits to be claimed, or your wallet takes it back if you asked it to.</string>
+    <string name="archive_handed_out_hint">You handed these zaps out, but their mint doesn\'t know them. Your wallet still asks about them now and then; once the mint knows one again, it waits to be claimed, or your wallet claims it if you asked it to.</string>
     <string name="archive_note_remove_title">Remove this zap for good?</string>
     <string name="archive_note_remove_body">Its mint doesn\'t know it now. If the mint ever knows it again, “Scan for zaps” finds it with your recovery phrase.</string>
-    <string name="notes_waiting_total">%1$s handed out, not claimed yet</string>
-    <string name="notes_shared_title">Handed out, not claimed yet</string>
     <string name="notes_empty">No zaps yet. Bitcoin you receive is held as zaps, and they show up here.</string>
     <string name="notes_strategy_warning">\"%1$s\" is on: it rearranges your zaps again on every refresh.</string>
     <string name="notes_combined">Combined into one zap of %1$s.</string>
