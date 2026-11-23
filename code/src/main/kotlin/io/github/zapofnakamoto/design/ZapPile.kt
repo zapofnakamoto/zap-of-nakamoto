@@ -1,0 +1,133 @@
+package io.github.zapofnakamoto.design
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import kotlin.math.sqrt
+import whitewallet.brand.ui.NotePileParams
+
+private val PILE = RoundedCornerShape(24.dp)
+private val SMALL_CARD = RoundedCornerShape(14.dp)
+
+/**
+ * A mint's zaps in the Zaps tab, as a card: the mint's name, labels and total, then its zaps as small spark cards fanned
+ * out, the biggest in front with its amount, all mints' to one scale, and the range below. Certified zaps carry the gold
+ * foil band ([zapFoil]). Always the same height, so swiping between mints keeps the page still.
+ */
+@Composable
+internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier
+            .background(colors.surfaceContainerLowest, PILE)
+            .border(1.dp, colors.outlineVariant, PILE)
+            .padding(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (params.trusted && params.mint != null)
+                        Icon(params.trustedIcon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                    Text(params.mint ?: params.labels, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (params.mint != null)
+                    Text(
+                        params.labels,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+            }
+            Text(params.total, style = MaterialTheme.typography.titleMedium)
+            Icon(params.openIcon, contentDescription = null, tint = colors.onSurfaceVariant)
+        }
+        ZapFan(params, Modifier.fillMaxWidth().padding(top = 8.dp).height(160.dp))
+        // Always a line, empty or not: every mint's card is as high as the others.
+        Text(
+            params.range.orEmpty(),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+            maxLines = 1,
+            minLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** Up to seven zaps, the biggest in front, the others peeking out behind it, turned a little; none: one empty outline. */
+@Composable
+private fun ZapFan(params: NotePileParams, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    BoxWithConstraints(modifier) {
+        val largest = minOf(maxWidth * 0.75f, 240.dp)
+        val smallest = largest * 0.6f
+        val shown = params.billsMsat.take(7)
+        if (shown.isEmpty()) {
+            Box(
+                Modifier.align(Alignment.CenterStart)
+                    .size(smallest, smallest * 0.56f)
+                    .border(1.5.dp, colors.outlineVariant, SMALL_CARD),
+            )
+            return@BoxWithConstraints
+        }
+        fun width(msat: Long): Dp = smallest + (largest - smallest) * sqrt(msat.toFloat() / params.largestMsat.coerceAtLeast(1))
+        val front = width(shown.first())
+        val step = if (shown.size > 1) minOf(56.dp, (maxWidth - front) / (shown.size - 1)) else 0.dp
+        for (r in shown.indices.reversed()) {
+            val w = width(shown[r])
+            val h = w * 0.56f
+            val fill = if (r == 0) colors.primaryContainer else lerp(colors.primaryContainer, colors.surface, 0.55f)
+            val ink = colors.onPrimaryContainer.copy(alpha = if (r == 0) 1f else 0.45f)
+            Box(
+                Modifier.offset(x = front - w + step * r, y = (maxHeight - h) / 2)
+                    .size(w, h)
+                    .rotate(
+                        when {
+                            r == 0 -> 0f
+                            r % 2 == 1 -> 2.5f
+                            else -> -2f
+                        },
+                    )
+                    .shadow(2.dp, SMALL_CARD)
+                    .background(fill, SMALL_CARD)
+                    .zapFoil(params.billsCertified.getOrElse(r) { true }, 14.dp, colors.tertiary, colors.onTertiary),
+            ) {
+                ZapBolt(ink, 22.dp, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 10.dp))
+                // Decorative: the card is read out by its mint, labels, total and range, not by its biggest zap.
+                if (r == 0)
+                    Text(
+                        params.bills.first(),
+                        Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 12.dp, end = 40.dp).clearAndSetSemantics {},
+                        color = colors.onPrimaryContainer,
+                        style = MaterialTheme.typography.headlineSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+            }
+        }
+    }
+}

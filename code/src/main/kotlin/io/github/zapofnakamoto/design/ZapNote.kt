@@ -24,9 +24,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -86,8 +91,14 @@ internal fun ZapNote(params: NoteFaceParams, modifier: Modifier) {
         Look.TakenBack -> Modifier.border(2.dp, ink, CARD)
         Look.Paper -> Modifier.border(2.5.dp, ink, CARD)
     }
+    // Certified, the card carries the gold foil band while it is money; on paper the band is ink hatching.
+    val foil = when (look) {
+        Look.Spark -> Modifier.zapFoil(params.certified, 24.dp, colors.tertiary, colors.onTertiary)
+        Look.Paper -> Modifier.zapFoil(params.certified, 24.dp, null, ink)
+        else -> Modifier
+    }
     Column(
-        modifier.widthIn(min = 220.dp).background(fill, CARD).then(edge).padding(horizontal = 16.dp, vertical = 14.dp),
+        modifier.widthIn(min = 220.dp).background(fill, CARD).then(foil).then(edge).padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -130,8 +141,8 @@ private fun ZapRow(params: NoteFaceParams, modifier: Modifier) {
             Modifier.size(32.dp).then(
                 when {
                     busy -> Modifier.dashedOutline(colors.onSurfaceVariant, 1.5.dp, 8.dp)
-                    waiting -> Modifier.background(turned, TILE)
-                    else -> Modifier.background(colors.primaryContainer, TILE)
+                    waiting -> Modifier.background(turned, TILE).zapFoil(params.certified, 8.dp, colors.tertiary, colors.onTertiary)
+                    else -> Modifier.background(colors.primaryContainer, TILE).zapFoil(params.certified, 8.dp, colors.tertiary, colors.onTertiary)
                 },
             ),
             contentAlignment = Alignment.Center,
@@ -244,3 +255,38 @@ private fun Modifier.dashedOutline(color: Color, width: Dp, radius: Dp) = drawBe
         style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3 * w, 2 * w))),
     )
 }
+
+/**
+ * A certified zap's mark: a gold foil band along its bottom edge with a sheen across it, like a hologram strip; [gold]
+ * null draws it as fine ink lines (paper, to save ink). Not certified: nothing. The words for a zap that isn't
+ * certified stay White Wallet's.
+ */
+internal fun Modifier.zapFoil(certified: Boolean, radius: Dp, gold: Color?, ink: Color): Modifier =
+    if (!certified) this
+    else drawWithCache {
+        val band = (size.height * 0.1f).coerceIn(5.dp.toPx(), 10.dp.toPx())
+        val top = size.height - band
+        val card = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(radius.toPx()))) }
+        val sheen = Brush.linearGradient(
+            0f to Color.White.copy(alpha = 0f),
+            0.42f to Color.White.copy(alpha = 0f),
+            0.5f to Color.White.copy(alpha = 0.45f),
+            0.58f to Color.White.copy(alpha = 0f),
+            1f to Color.White.copy(alpha = 0f),
+            start = Offset(0f, size.height),
+            end = Offset(size.width, top),
+        )
+        val line = maxOf(0.5.dp.toPx(), band / 14)
+        onDrawBehind {
+            clipPath(card) {
+                if (gold != null) {
+                    drawRect(gold, topLeft = Offset(0f, top), size = Size(size.width, band))
+                    drawRect(sheen, topLeft = Offset(0f, top), size = Size(size.width, band))
+                    drawLine(ink.copy(alpha = 0.25f), Offset(0f, top), Offset(size.width, top), line)
+                } else {
+                    // On paper: the band's edges and a line through it, in ink.
+                    for (y in listOf(top, top + band / 2)) drawLine(ink.copy(alpha = 0.5f), Offset(0f, y), Offset(size.width, y), line)
+                }
+            }
+        }
+    }

@@ -184,6 +184,16 @@ and the bolt is muted. Handed-out zaps sit under their own heading on a turned-o
 (56 dp) waits while zaps are out and rests otherwise; an empty tab shows it once, 112 dp and Curious, above
 "No zaps yet." The mint headers are White Wallet's.
 
+**A mint's zaps** (White Wallet's `NotePile`, `ZapPile.kt`). A card (24 dp corners, `surfaceContainerLowest`, an
+`outlineVariant` edge) with the mint's name, labels and total, then up to seven small spark cards (14 dp corners)
+fanned out, the biggest in front with its amount in Unbounded (`headlineSmall`) and the bolt top right; those behind
+are spark faded towards the surface, their bolt muted. All mints' cards share one scale, and every pile is as high as
+the others, so swiping between mints keeps the page still.
+
+**Certified.** A zap whose amount its mint certified carries a **gold foil band** (`tertiary`) along its bottom edge,
+with a soft sheen across it: on the card while it is money, on the row's tile and on each card in the fan. On paper
+the band is two ink lines. A zap without a certificate has none; White Wallet says "Amount not certified" in words.
+
 **Words.** The card's lines are Zap's (`code/src/main/res`): "Waiting to be claimed", "Scan to claim", "Claimed",
 "Back in your wallet", "Ready to claim" (German "Wartet aufs Einlösen", "Zum Einlösen scannen", "Eingelöst",
 "Zurück in deiner Wallet", "Bereit zum Einlösen"). A zap is claimed, never redeemed, and what it carries is bitcoin.

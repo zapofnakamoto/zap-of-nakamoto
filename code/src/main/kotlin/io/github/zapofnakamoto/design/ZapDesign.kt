@@ -53,6 +53,7 @@ import whitewallet.brand.ui.ButtonParams
 import whitewallet.brand.ui.DecorationContext
 import whitewallet.brand.ui.DefaultComponents
 import whitewallet.brand.ui.NoteFaceParams
+import whitewallet.brand.ui.NotePileParams
 import whitewallet.brand.ui.QrCodeCoverParams
 import whitewallet.brand.ui.Tone
 import whitewallet.brand.ui.walletColors
@@ -60,7 +61,8 @@ import whitewallet.brand.ui.walletColors
 /**
  * Zap of Nakamoto's design in code (design/DESIGN.md), on top of its resources (palette, fonts, the static mark):
  * the living mark where the wallet shows how things are going, a celebration when a payment arrives, the wordmark for the name, spark pill buttons, the
- * balance in Unbounded, and the zap you hand over as a spark card with the cover over its code.
+ * balance in Unbounded, the zap you hand over as a spark card with the cover over its code, and each mint's zaps as a
+ * fan of small spark cards; certified zaps carry a gold foil band.
  */
 object ZapDesign : BrandDesign {
     override val components: BrandComponents = ZapComponents
@@ -229,4 +231,7 @@ private object ZapComponents : BrandComponents {
 
     @Composable
     override fun QrCodeCover(params: QrCodeCoverParams, modifier: Modifier) = ZapQrCodeCover(params, modifier)
+
+    @Composable
+    override fun NotePile(params: NotePileParams, modifier: Modifier) = ZapPile(params, modifier)
 }
