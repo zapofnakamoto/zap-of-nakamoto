@@ -43,9 +43,9 @@
     <string name="claim_mint_refused">The mint doesn\'t accept this zap right now.</string>
     <string name="claim_mint_refused_reason">The mint doesn\'t accept this zap right now. Its answer: %1$s</string>
     <string name="claim_in_wallet">This zap is already in your wallet.</string>
-    <string name="claim_own_shared">You shared this zap, and nobody has claimed it yet.</string>
-    <string name="claim_own_offline">You shared this zap. Its mint can\'t be reached right now, so it can\'t be taken back yet.</string>
-    <string name="claim_own_phone_offline">You shared this zap. You\'re offline, so it can\'t be taken back yet.</string>
+    <string name="claim_own_shared">You handed out this zap, and nobody has claimed it yet.</string>
+    <string name="claim_own_offline">You handed out this zap. Its mint can\'t be reached right now, so it can\'t be taken back yet.</string>
+    <string name="claim_own_phone_offline">You handed out this zap. You\'re offline, so it can\'t be taken back yet.</string>
     <string name="claim_other_mint">This zap is held by %1$s and stays there.</string>
     <string name="claim_not_spendable">This link doesn\'t unlock the zap it names, so it can\'t be claimed.</string>
     <string name="claim_other_paths">This zap can also be spent another way, so someone else may take it before you claim it.</string>
@@ -104,7 +104,7 @@
     <!-- The Zaps tab (notes.view=tab): your zaps one by one -->
     <string name="home_tab_notes">Zaps</string>
     <string name="settings_note_list">Zaps</string>
-    <string name="settings_note_list_hint">See your zaps one by one, share, split or combine them</string>
+    <string name="settings_note_list_hint">See your zaps one by one, hand them out, split or combine them</string>
     <string name="notes_title">Zaps</string>
     <string name="notes_settings">Zap settings</string>
     <plurals name="notes_count">
@@ -117,7 +117,8 @@
         <item quantity="one">%1$d zap selected · %2$s</item>
         <item quantity="other">%1$d zaps selected · %2$s</item>
     </plurals>
-    <string name="notes_share_hint">Share as QR hands over the whole zap. To give part of it, split it first.</string>
+    <string name="notes_share_hint">Hands out the whole zap as a QR code. It leaves your balance until someone claims it or you take it back.</string>
+    <string name="notes_share_hint_split">Hands out the whole zap as a QR code. It leaves your balance until someone claims it or you take it back. To give part of it, split it first.</string>
     <string name="notes_renew_hint">Renew gives the zap a fresh key, for example after you showed its QR code to someone by mistake.</string>
     <plurals name="notes_checked_ok">
         <item quantity="one">Checked %1$d zap: still there.</item>
@@ -127,7 +128,7 @@
         <item quantity="one">%1$d zap is no longer there: it was spent elsewhere, for example with this recovery phrase on another phone.</item>
         <item quantity="other">%1$d zaps are no longer there: they were spent elsewhere, for example with this recovery phrase on another phone.</item>
     </plurals>
-    <string name="notes_already_spent">This zap was already spent, so it wasn\'t shared. It\'s no longer in your balance.</string>
+    <string name="notes_already_spent">This zap was already spent, so it wasn\'t handed out. It\'s no longer in your balance.</string>
     <plurals name="notes_checked_unknown">
         <item quantity="one">The mint doesn\'t know %1$d zap. It\'s set aside, out of your balance, and your wallet asks again by itself.</item>
         <item quantity="other">The mint doesn\'t know %1$d zaps. They\'re set aside, out of your balance, and your wallet asks again by itself.</item>
@@ -167,8 +168,8 @@
     <string name="archive_handed_out_hint">You handed these zaps out, but their mint doesn\'t know them. Your wallet still asks about them now and then; once the mint knows one again, it waits to be claimed, or your wallet takes it back if you asked it to.</string>
     <string name="archive_note_remove_title">Remove this zap for good?</string>
     <string name="archive_note_remove_body">Its mint doesn\'t know it now. If the mint ever knows it again, “Scan for zaps” finds it with your recovery phrase.</string>
-    <string name="notes_waiting_total">%1$s shared, not claimed yet</string>
-    <string name="notes_shared_title">Shared, not claimed yet</string>
+    <string name="notes_waiting_total">%1$s handed out, not claimed yet</string>
+    <string name="notes_shared_title">Handed out, not claimed yet</string>
     <string name="notes_empty">No zaps yet. Bitcoin you receive is held as zaps, and they show up here.</string>
     <string name="notes_strategy_warning">\"%1$s\" is on: it rearranges your zaps again on every refresh.</string>
     <string name="notes_combined">Combined into one zap of %1$s.</string>

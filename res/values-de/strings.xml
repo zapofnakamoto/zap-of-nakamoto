@@ -39,9 +39,9 @@
     <string name="claim_mint_refused">Die Mint nimmt diesen Zap gerade nicht an.</string>
     <string name="claim_mint_refused_reason">Die Mint nimmt diesen Zap gerade nicht an. Ihre Antwort: %1$s</string>
     <string name="claim_in_wallet">Dieser Zap ist bereits in deiner Wallet.</string>
-    <string name="claim_own_shared">Du hast diesen Zap geteilt, und niemand hat ihn bisher eingelöst.</string>
-    <string name="claim_own_offline">Du hast diesen Zap geteilt. Die Mint ist gerade nicht erreichbar, darum lässt er sich noch nicht zurückholen.</string>
-    <string name="claim_own_phone_offline">Du hast diesen Zap geteilt. Du bist offline, darum lässt er sich noch nicht zurückholen.</string>
+    <string name="claim_own_shared">Du hast diesen Zap weitergegeben, und niemand hat ihn bisher eingelöst.</string>
+    <string name="claim_own_offline">Du hast diesen Zap weitergegeben. Die Mint ist gerade nicht erreichbar, darum lässt er sich noch nicht zurückholen.</string>
+    <string name="claim_own_phone_offline">Du hast diesen Zap weitergegeben. Du bist offline, darum lässt er sich noch nicht zurückholen.</string>
     <string name="claim_other_mint">Dieser Zap liegt bei %1$s und bleibt dort.</string>
     <string name="claim_not_spendable">Dieser Link öffnet den Zap nicht, den er nennt; er lässt sich nicht einlösen.</string>
     <string name="claim_other_paths">Dieser Zap lässt sich auch auf anderem Weg ausgeben; jemand anderes kann ihn also nehmen, bevor du ihn einlöst.</string>
@@ -100,7 +100,7 @@
     <!-- Der Tab Zaps (notes.view=tab): deine Zaps einzeln -->
     <string name="home_tab_notes">Zaps</string>
     <string name="settings_note_list">Zaps</string>
-    <string name="settings_note_list_hint">Deine Zaps einzeln ansehen, teilen, aufteilen oder zusammenlegen</string>
+    <string name="settings_note_list_hint">Deine Zaps einzeln ansehen, weitergeben, aufteilen oder zusammenlegen</string>
     <string name="notes_title">Zaps</string>
     <string name="notes_settings">Zap-Einstellungen</string>
     <plurals name="notes_count">
@@ -113,7 +113,8 @@
         <item quantity="one">%1$d Zap ausgewählt · %2$s</item>
         <item quantity="other">%1$d Zaps ausgewählt · %2$s</item>
     </plurals>
-    <string name="notes_share_hint">„Als QR teilen“ gibt den ganzen Zap weiter. Um nur einen Teil zu geben, teile ihn zuerst.</string>
+    <string name="notes_share_hint">Gibt den ganzen Zap als QR-Code weiter. Er ist nicht mehr in deinem Guthaben, bis ihn jemand einlöst oder du ihn zurückholst.</string>
+    <string name="notes_share_hint_split">Gibt den ganzen Zap als QR-Code weiter. Er ist nicht mehr in deinem Guthaben, bis ihn jemand einlöst oder du ihn zurückholst. Um nur einen Teil zu geben, teile ihn zuerst auf.</string>
     <string name="notes_renew_hint">Erneuern gibt dem Zap einen neuen Schlüssel, zum Beispiel wenn du seinen QR-Code versehentlich jemandem gezeigt hast.</string>
     <plurals name="notes_checked_ok">
         <item quantity="one">%1$d Zap geprüft: noch da.</item>
@@ -123,7 +124,7 @@
         <item quantity="one">%1$d Zap ist nicht mehr da: Er wurde woanders ausgegeben, zum Beispiel mit dieser Wiederherstellungsphrase auf einem anderen Handy.</item>
         <item quantity="other">%1$d Zaps sind nicht mehr da: Sie wurden woanders ausgegeben, zum Beispiel mit dieser Wiederherstellungsphrase auf einem anderen Handy.</item>
     </plurals>
-    <string name="notes_already_spent">Dieser Zap war schon ausgegeben und wurde daher nicht verschickt. Er ist nicht mehr in deinem Guthaben.</string>
+    <string name="notes_already_spent">Dieser Zap war schon ausgegeben und wurde daher nicht weitergegeben. Er ist nicht mehr in deinem Guthaben.</string>
     <plurals name="notes_checked_unknown">
         <item quantity="one">Die Mint kennt %1$d Zap nicht. Er ist beiseitegelegt, nicht in deinem Guthaben, und deine Wallet fragt von selbst wieder.</item>
         <item quantity="other">Die Mint kennt %1$d Zaps nicht. Sie sind beiseitegelegt, nicht in deinem Guthaben, und deine Wallet fragt von selbst wieder.</item>
@@ -163,12 +164,12 @@
     <string name="archive_handed_out_hint">Du hast diese Zaps weitergegeben, aber ihre Mint kennt sie nicht. Deine Wallet fragt weiter ab und zu nach ihnen; sobald die Mint einen wieder kennt, wartet er darauf, eingelöst zu werden, oder deine Wallet holt ihn zurück, wenn du das wolltest.</string>
     <string name="archive_note_remove_title">Diesen Zap endgültig entfernen?</string>
     <string name="archive_note_remove_body">Seine Mint kennt ihn gerade nicht. Kennt sie ihn je wieder, findet ihn „Nach Zaps suchen“ mit deiner Wiederherstellungsphrase.</string>
-    <string name="notes_waiting_total">%1$s verschickt, noch nicht eingelöst</string>
-    <string name="notes_shared_title">Verschickt, noch nicht eingelöst</string>
+    <string name="notes_waiting_total">%1$s weitergegeben, noch nicht eingelöst</string>
+    <string name="notes_shared_title">Weitergegeben, noch nicht eingelöst</string>
     <string name="notes_empty">Noch keine Zaps. Bitcoin, die du empfängst, werden als Zaps gehalten und erscheinen hier.</string>
     <string name="notes_strategy_warning">„%1$s“ ist an und ordnet deine Zaps bei jedem Aktualisieren neu.</string>
     <string name="notes_combined">Zu einem Zap über %1$s zusammengelegt.</string>
-    <string name="notes_split_title">Zap teilen</string>
+    <string name="notes_split_title">Zap aufteilen</string>
     <string name="notes_split_amount_bitcoin">Erster Zap, in ₿</string>
     <string name="notes_split_amount_sats">Erster Zap, in Sats</string>
     <string name="notes_split_preview">Du bekommst einen Zap über %1$s und einen über %2$s.</string>
@@ -177,7 +178,7 @@
     <string name="notes_problem_different_mints">Wähle Zaps bei einer einzigen Mint aus.</string>
     <string name="notes_problem_not_found">Diese Zaps haben sich inzwischen geändert. Wähle sie erneut aus.</string>
     <string name="notes_problem_too_few">Wähle mindestens zwei Zaps zum Zusammenlegen aus.</string>
-    <string name="notes_problem_invalid_amount">Dieser Zap ist zu klein zum Teilen, oder der Betrag passt nicht.</string>
+    <string name="notes_problem_invalid_amount">Dieser Zap ist zu klein zum Aufteilen, oder der Betrag passt nicht.</string>
     <string name="notes_problem_same_mint">Die Zaps sind schon dort.</string>
     <string name="notes_problem_mint_invalid">Diese Adresse kann keine Bitcoin verwahren.</string>
 
@@ -194,8 +195,8 @@
         <item quantity="other">%1$d Zaps zu %2$d zusammengelegt</item>
     </plurals>
     <plurals name="notice_split">
-        <item quantity="one">%1$d Zap in %2$d geteilt</item>
-        <item quantity="other">%1$d Zaps in %2$d geteilt</item>
+        <item quantity="one">%1$d Zap in %2$d aufgeteilt</item>
+        <item quantity="other">%1$d Zaps in %2$d aufgeteilt</item>
     </plurals>
     <plurals name="notice_rearranged">
         <item quantity="one">%1$d Zap zu %2$d neu aufgeteilt</item>
@@ -212,7 +213,7 @@
         <item quantity="other">Zap %1$d von %2$d wird geprüft …</item>
     </plurals>
     <string name="home_working_combining">Deine Zaps werden zusammengelegt …</string>
-    <string name="home_working_splitting">Deine Zaps werden geteilt …</string>
+    <string name="home_working_splitting">Deine Zaps werden aufgeteilt …</string>
     <string name="home_working_renewing">Deine Zaps werden erneuert …</string>
     <!-- Zaps in Schuss halten: der Filter für die Pflege im Verlauf, der Umgang mit Zaps und das Verschieben -->
     <string name="history_filter_maintenance">Pflege der Zaps</string>
@@ -222,7 +223,7 @@
         <item quantity="one">%1$d Zap zusammengelegt</item>
         <item quantity="other">%1$d Zaps zusammengelegt</item>
     </plurals>
-    <string name="activity_split">Einen Zap in zwei geteilt</string>
+    <string name="activity_split">Einen Zap in zwei aufgeteilt</string>
     <string name="move_hint">Deine Bitcoin bleiben, wo sie liegen, und wechseln auf die Schlüssel des anderen Kontos. Einen Teil eines Zaps zu verschieben kann eine Teilungsgebühr kosten.</string>
     <string name="onboarding_add_elsewhere_body">Ein Name für dieses Konto bei einer anderen Mint, mit derselben Wiederherstellungsphrase. Zahlungen daran kommen als Zaps bei dieser Mint an, in diesem Konto. Deine Hauptadresse bleibt, wo sie ist.</string>
     <string name="settings_notes">Zap-Einstellungen</string>
@@ -238,7 +239,7 @@
     </plurals>
     <string name="notes_collect_hint">Zaps, die du anderswo bekommst, werden automatisch hierher verschoben, wenn die Gebühren in deinem Limit bleiben. Danach gilt für sie „Umgang mit Zaps“ oben.</string>
     <string name="notes_collect_pending">Die Zaps von %1$s werden verschoben; sie kommen gleich an.</string>
-    <string name="settings_notices_hint">Eine kurze Nachricht, wenn die Wallet deine Zaps von selbst zusammengelegt, geteilt, erneuert oder verschoben hat.</string>
+    <string name="settings_notices_hint">Eine kurze Nachricht, wenn die Wallet deine Zaps von selbst zusammengelegt, aufgeteilt, erneuert oder verschoben hat.</string>
     <string name="scan_notes_title">Nach Zaps suchen</string>
     <plurals name="scan_mint_checking_notes">
         <item quantity="one">Dein Zap wird geprüft …</item>
