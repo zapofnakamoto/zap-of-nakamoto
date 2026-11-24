@@ -11,6 +11,9 @@ only to try it out, with tiny amounts you could lose.
 
 ### Added
 
+- One Mints page: your home mint is a card on top, in Zap's colours, with your money there and "Change home mint";
+  your other mints follow as quieter cards. Settings and your account's page both lead there ("Home mint: …"). Each
+  mint has one page, with a Trusted switch that says what trust means: zaps from a trusted mint carry a check.
 - Adding a mint, a Lightning address or an account, and a scan for zaps that got through, end on a success screen
   with the smiling zap; it celebrates when money was found, and for every new address.
 - Setting Zap up ends on "Your wallet is ready", with your new address to copy or share, and the zap celebrates.
