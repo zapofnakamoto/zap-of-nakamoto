@@ -91,7 +91,7 @@ internal fun ZapNote(params: NoteFaceParams, modifier: Modifier) {
         Look.TakenBack -> Modifier.border(2.dp, ink, CARD)
         Look.Paper -> Modifier.border(2.5.dp, ink, CARD)
     }
-    // Certified, the card carries the gold foil band while it is money; on paper the band is ink hatching.
+    // Certified, the card carries the gold foil band while it is money; on paper the band is two fine ink lines.
     val foil = when (look) {
         Look.Spark -> Modifier.zapFoil(params.certified, 24.dp, colors.tertiary, colors.onTertiary)
         Look.Paper -> Modifier.zapFoil(params.certified, 24.dp, null, ink)
@@ -284,7 +284,7 @@ internal fun Modifier.zapFoil(certified: Boolean, radius: Dp, gold: Color?, ink:
                     drawRect(sheen, topLeft = Offset(0f, top), size = Size(size.width, band))
                     drawLine(ink.copy(alpha = 0.25f), Offset(0f, top), Offset(size.width, top), line)
                 } else {
-                    // On paper: the band's edges and a line through it, in ink.
+                    // On paper: a line along the band's top and one through its middle, in ink.
                     for (y in listOf(top, top + band / 2)) drawLine(ink.copy(alpha = 0.5f), Offset(0f, y), Offset(size.width, y), line)
                 }
             }

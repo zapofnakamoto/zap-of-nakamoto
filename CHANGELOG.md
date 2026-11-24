@@ -16,8 +16,9 @@ only to try it out, with tiny amounts you could lose.
 - Setting Zap up ends on "Your wallet is ready", with your new address to copy or share, and the zap celebrates.
   Before, a setup without an address opened the wallet without a word.
 - The Zaps tab follows White Wallet's new notes view: each mint's zaps are a fan of small spark cards, swiped
-  between mints; a tap opens the mint's zaps. A zap whose amount its mint certified carries a gold foil band along its
-  bottom edge, on its card, its tile and in the fan; on paper the band is drawn in ink. "Show all" on the
+  between mints; a tap opens the mint's zaps, and the front zap's amount shrinks to fit. A zap whose amount its mint
+  certified carries a gold foil band along its bottom edge, on its card, its tile and in the fan; on paper the band is
+  drawn in ink. "Show all" on the
   needs-attention card lists what needs you, by mint.
 
 ## [0.7.0]

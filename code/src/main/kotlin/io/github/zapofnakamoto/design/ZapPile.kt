@@ -1,6 +1,9 @@
 package io.github.zapofnakamoto.design
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.lerp
@@ -26,6 +30,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.math.sqrt
 import whitewallet.brand.ui.NotePileParams
 
@@ -35,13 +40,17 @@ private val SMALL_CARD = RoundedCornerShape(14.dp)
 /**
  * A mint's zaps in the Zaps tab, as a card: the mint's name, labels and total, then its zaps as small spark cards fanned
  * out, the biggest in front with its amount, all mints' to one scale, and the range below. Certified zaps carry the gold
- * foil band ([zapFoil]). Always the same height, so swiping between mints keeps the page still.
+ * foil band ([zapFoil]). Every mint's zaps are spark: the mint's name tells them apart, not a colour
+ * ([NotePileParams.colors] is left unused). Always the same height, so swiping between mints keeps the page still. The
+ * whole card opens the mint's zaps, its ripple inside the card's corners.
  */
 @Composable
 internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     Column(
         modifier
+            .clip(PILE)
+            .clickable(onClickLabel = params.onClickLabel, onClick = params.onClick)
             .background(colors.surfaceContainerLowest, PILE)
             .border(1.dp, colors.outlineVariant, PILE)
             .padding(16.dp),
@@ -102,6 +111,8 @@ private fun ZapFan(params: NotePileParams, modifier: Modifier) {
             val h = w * 0.56f
             val fill = if (r == 0) colors.primaryContainer else lerp(colors.primaryContainer, colors.surface, 0.55f)
             val ink = colors.onPrimaryContainer.copy(alpha = if (r == 0) 1f else 0.45f)
+            // The gold fades with its card, so a band behind never outshines the one in front.
+            val gold = if (r == 0) colors.tertiary else lerp(colors.tertiary, colors.surface, 0.55f)
             Box(
                 Modifier.offset(x = front - w + step * r, y = (maxHeight - h) / 2)
                     .size(w, h)
@@ -114,18 +125,18 @@ private fun ZapFan(params: NotePileParams, modifier: Modifier) {
                     )
                     .shadow(2.dp, SMALL_CARD)
                     .background(fill, SMALL_CARD)
-                    .zapFoil(params.billsCertified.getOrElse(r) { true }, 14.dp, colors.tertiary, colors.onTertiary),
+                    .zapFoil(params.billsCertified.getOrElse(r) { false }, 14.dp, gold, colors.onTertiary),
             ) {
                 ZapBolt(ink, 22.dp, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 10.dp))
                 // Decorative: the card is read out by its mint, labels, total and range, not by its biggest zap.
+                // Shrunk to fit, never cut: a small front card beside a much bigger zap on another mint, or large fonts.
                 if (r == 0)
-                    Text(
+                    BasicText(
                         params.bills.first(),
                         Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 12.dp, end = 40.dp).clearAndSetSemantics {},
-                        color = colors.onPrimaryContainer,
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineSmall.copy(color = colors.onPrimaryContainer),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = MaterialTheme.typography.headlineSmall.fontSize),
                     )
             }
         }
