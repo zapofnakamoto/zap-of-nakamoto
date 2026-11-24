@@ -19,7 +19,8 @@ only to try it out, with tiny amounts you could lose.
   between mints; a tap opens the mint's zaps, and the front zap's amount shrinks to fit. A zap whose amount its mint
   certified carries a gold foil band along its bottom edge, on its card, its tile and in the fan; on paper the band is
   drawn in ink. "Show all" on the
-  needs-attention card lists what needs you, by mint.
+  needs-attention card lists what needs you, by mint. A handed-out zap its mint doesn't know is turned over like
+  the other handed-out zaps and names its mint; a zap its mint doesn't know is a muted tile, without the band.
 
 ## [0.7.0]
 

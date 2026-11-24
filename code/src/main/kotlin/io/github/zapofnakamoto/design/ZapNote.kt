@@ -22,12 +22,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.CacheDrawModifierNode
+import androidx.compose.ui.draw.CacheDrawScope
+import androidx.compose.ui.draw.DrawResult
+import androidx.compose.ui.node.DelegatingNode
+import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -52,6 +56,7 @@ import whitewallet.brand.ui.NoteFaceParams
 import whitewallet.brand.ui.NoteFacePlace
 import whitewallet.brand.ui.NoteFaceSize
 import whitewallet.brand.ui.NoteStatus
+import whitewallet.brand.ui.inBalance
 import whitewallet.brand.ui.QrCodeCoverParams
 import whitewallet.brand.ui.ToggleKind
 import whitewallet.brand.ui.ToggleParams
@@ -120,8 +125,8 @@ internal fun ZapNote(params: NoteFaceParams, modifier: Modifier) {
 /**
  * One zap in the Zaps tab: the card in small (a spark tile with the bolt, dashed while the zap is being paid or its
  * payment is unclear, turned over, ink with a spark bolt, once handed out), the amount, what is unusual about it (handed
- * out: that it waits to be claimed, and where), and its age. The tap and, while selecting, the checkbox's state are the
- * app's.
+ * out: that it waits to be claimed, and where), and its age. A zap set aside (its mint doesn't know it) is a muted
+ * tile. The tap and, while selecting, the checkbox's state are the app's.
  */
 @Composable
 private fun ZapRow(params: NoteFaceParams, modifier: Modifier) {
@@ -129,6 +134,9 @@ private fun ZapRow(params: NoteFaceParams, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     val busy = params.status == NoteStatus.Paying || params.status == NoteStatus.Unclear
     val waiting = params.status == NoteStatus.Waiting
+    // Handed out, whatever its mint says: turned over, like its card. Else set aside (unknown to its mint): a muted tile, no foil.
+    val handedOut = waiting || params.place == NoteFacePlace.Shared
+    val muted = !handedOut && !params.status.inBalance
     // Ink on paper; on ink (dark, never on paper) a raised ink, so the tile still stands out.
     val turned = if (colors.surface.luminance() < 0.5f) colors.surfaceContainerHigh else colors.onSurface
     Row(
@@ -141,7 +149,8 @@ private fun ZapRow(params: NoteFaceParams, modifier: Modifier) {
             Modifier.size(32.dp).then(
                 when {
                     busy -> Modifier.dashedOutline(colors.onSurfaceVariant, 1.5.dp, 8.dp)
-                    waiting -> Modifier.background(turned, TILE).zapFoil(params.certified, 8.dp, colors.tertiary, colors.onTertiary)
+                    handedOut -> Modifier.background(turned, TILE).zapFoil(params.certified, 8.dp, colors.tertiary, colors.onTertiary)
+                    muted -> Modifier.background(colors.surfaceVariant, TILE)
                     else -> Modifier.background(colors.primaryContainer, TILE).zapFoil(params.certified, 8.dp, colors.tertiary, colors.onTertiary)
                 },
             ),
@@ -149,8 +158,8 @@ private fun ZapRow(params: NoteFaceParams, modifier: Modifier) {
         ) {
             ZapBolt(
                 when {
-                    busy -> colors.onSurfaceVariant
-                    waiting -> colors.primaryContainer
+                    busy || muted -> colors.onSurfaceVariant
+                    handedOut -> colors.primaryContainer
                     else -> colors.onPrimaryContainer
                 },
                 18.dp,
@@ -171,8 +180,8 @@ private fun ZapRow(params: NoteFaceParams, modifier: Modifier) {
                     Box(Modifier.size(6.dp).background(colors.onSurfaceVariant, CircleShape))
                     Text(stringResource(R.string.zap_card_waiting), style = small, color = colors.onSurfaceVariant)
                 }
-                params.mint?.let { Text(it, style = small, color = colors.onSurfaceVariant) }
             }
+            if (handedOut) params.mint?.let { Text(it, style = small, color = colors.onSurfaceVariant) }
         }
         params.age?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
     }
@@ -262,31 +271,49 @@ private fun Modifier.dashedOutline(color: Color, width: Dp, radius: Dp) = drawBe
  * certified stay White Wallet's.
  */
 internal fun Modifier.zapFoil(certified: Boolean, radius: Dp, gold: Color?, ink: Color): Modifier =
-    if (!certified) this
-    else drawWithCache {
-        val band = (size.height * 0.1f).coerceIn(5.dp.toPx(), 10.dp.toPx())
-        val top = size.height - band
-        val card = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(radius.toPx()))) }
-        val sheen = Brush.linearGradient(
-            0f to Color.White.copy(alpha = 0f),
-            0.42f to Color.White.copy(alpha = 0f),
-            0.5f to Color.White.copy(alpha = 0.45f),
-            0.58f to Color.White.copy(alpha = 0f),
-            1f to Color.White.copy(alpha = 0f),
-            start = Offset(0f, size.height),
-            end = Offset(size.width, top),
-        )
-        val line = maxOf(0.5.dp.toPx(), band / 14)
-        onDrawBehind {
-            clipPath(card) {
-                if (gold != null) {
-                    drawRect(gold, topLeft = Offset(0f, top), size = Size(size.width, band))
-                    drawRect(sheen, topLeft = Offset(0f, top), size = Size(size.width, band))
-                    drawLine(ink.copy(alpha = 0.25f), Offset(0f, top), Offset(size.width, top), line)
-                } else {
-                    // On paper: a line along the band's top and one through its middle, in ink.
-                    for (y in listOf(top, top + band / 2)) drawLine(ink.copy(alpha = 0.5f), Offset(0f, y), Offset(size.width, y), line)
-                }
+    if (!certified) this else this then ZapFoil(radius, gold, ink)
+
+// An element, not drawWithCache with a fresh lambda each time: the same inputs keep its node, and the band it built, on recomposition.
+private data class ZapFoil(val radius: Dp, val gold: Color?, val ink: Color) : ModifierNodeElement<ZapFoilNode>() {
+    override fun create() = ZapFoilNode(this)
+
+    override fun update(node: ZapFoilNode) = node.update(this)
+}
+
+private class ZapFoilNode(private var foil: ZapFoil) : DelegatingNode() {
+    private val cache = delegate(CacheDrawModifierNode { foilBand(foil) })
+
+    fun update(foil: ZapFoil) {
+        this.foil = foil
+        cache.invalidateDrawCache()
+    }
+}
+
+private fun CacheDrawScope.foilBand(foil: ZapFoil): DrawResult {
+    val (radius, gold, ink) = foil
+    val band = (size.height * 0.1f).coerceIn(5.dp.toPx(), 10.dp.toPx())
+    val top = size.height - band
+    val card = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(radius.toPx()))) }
+    val sheen = Brush.linearGradient(
+        0f to Color.White.copy(alpha = 0f),
+        0.42f to Color.White.copy(alpha = 0f),
+        0.5f to Color.White.copy(alpha = 0.45f),
+        0.58f to Color.White.copy(alpha = 0f),
+        1f to Color.White.copy(alpha = 0f),
+        start = Offset(0f, size.height),
+        end = Offset(size.width, top),
+    )
+    val line = maxOf(0.5.dp.toPx(), band / 14)
+    return onDrawBehind {
+        clipPath(card) {
+            if (gold != null) {
+                drawRect(gold, topLeft = Offset(0f, top), size = Size(size.width, band))
+                drawRect(sheen, topLeft = Offset(0f, top), size = Size(size.width, band))
+                drawLine(ink.copy(alpha = 0.25f), Offset(0f, top), Offset(size.width, top), line)
+            } else {
+                // On paper: a line along the band's top and one through its middle, in ink.
+                for (y in listOf(top, top + band / 2)) drawLine(ink.copy(alpha = 0.5f), Offset(0f, y), Offset(size.width, y), line)
             }
         }
     }
+}
