@@ -153,9 +153,24 @@ A zap is bitcoin as a QR code or link: whoever claims it gets the bitcoin (White
 it as a **spark card** (rounds 12 and 13), in [`code/`](../code) (`ZapNote.kt`, White Wallet's `NoteFace`).
 
 **The card** is spark (`primaryContainer`) with 24 dp corners, at least 220 dp wide, with 16 × 14 dp padding and
-10 dp between its parts. From the top: the state line, the mark (40 dp, ink), the amount (Unbounded,
-`headlineLarge`), then "Scan to claim" above the QR code. The code stays exactly as White Wallet draws it, black on
+10 dp between its parts. From the top: the state line, then the amount (Unbounded, `headlineLarge`) beside the
+mark (72 dp, ink) on the right, then "Scan to claim" above the QR code, centred. The code stays exactly as White Wallet draws it, black on
 white. The state line is in small capitals with 0.1 em letter spacing, with a dot while the zap is money.
+
+**Its mint.** Zaps stay spark for every mint; the mint's seal from White Wallet (`pattern`, drawn with `mintSeal`,
+`zapSeal` in `ZapNote.kt`) tells them apart, as a watermark in the card's ink at 12 %, tone on tone, behind the mark,
+0.56 of the mark to its farthest point. A claimed zap's seal fades with its fill, leaving only the outline. In the
+fan each card has the bolt big on the right (62 % of its height) over the seal (0.71 of the bolt), cut at the
+card's edge, with the front amount left of it. The row tiles stay as they are. Gold means certified only: the seal is
+never gold. The card takes the width it is given.
+
+**The amount is always whole** (`ZapAmount.kt`), never cut and never under the mark. In this order: it shrinks
+(down to 16 sp on the card, 12 sp in the fan); the mark beside it gets smaller (down to 40 dp, or the fan's 22 dp
+bolt); the mark leaves its side (on the card it moves above the amount, both centred, the mark 40 dp; in the fan
+the front card goes without its bolt and seal); then the amount takes two lines, broken only after a digit group's
+separator and balanced ("₿400,000," over "000"), or as many as it needs; last, it gets smaller than its minimum
+rather than cut. Its line height shrinks with it. Sizes are in sp, so a large system font reaches the later steps
+sooner.
 
 | Where | State line | Look |
 |---|---|---|
@@ -188,11 +203,11 @@ variant, muted bolt) without the gold band. Above the total the mark
 
 **A mint's zaps** (White Wallet's `NotePile`, `ZapPile.kt`). A card (24 dp corners, `surfaceContainerLowest`, an
 `outlineVariant` edge) with the mint's name, labels and total, then up to seven small spark cards (14 dp corners)
-fanned out, the biggest in front with its amount in Unbounded (`headlineSmall`) and the bolt top right; those behind
-are spark faded towards the surface, their bolt muted. Every mint's zaps are spark: the name tells the mints apart, with
-White Wallet's mark of the mint (24 dp) beside it, not a colour or a design on the cards (White Wallet's bill colours
-and `pattern` are left unused on them). The mark, the mint's seal ringed by its border, is White Wallet's default
-where mints are listed or picked. The front amount shrinks to fit rather than being cut.
+fanned out, the biggest in front with its amount in Unbounded (`headlineSmall`) and the bolt big on the right over the
+mint's seal; those behind are spark faded towards the surface, their bolt muted. Every mint's zaps are spark: the name tells the mints apart, with
+White Wallet's mark of the mint (24 dp) beside it and the mint's seal on the cards (above), not a colour
+(White Wallet's bill colours are left unused on them). The mark, the mint's seal ringed by its border, is White Wallet's default
+where mints are listed or picked. The front amount is always whole (above).
 All mints' cards share one scale, and every pile is as high as the others, so swiping between mints keeps the page
 still.
 

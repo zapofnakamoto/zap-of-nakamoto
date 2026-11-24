@@ -23,8 +23,11 @@ only to try it out, with tiny amounts you could lose.
   the other handed-out zaps and names its mint; a zap its mint doesn't know is a muted tile, without the band.
 - Each mint has a mark of its own beside its name, where mints are listed or picked and above its zaps: a small
   seal taken from its host, the same on every phone. The part of a mint's host that was registered is bolder
-  ("mint.**example**.com"), so a host that only looks like another stands out. The zaps themselves stay spark for
-  every mint.
+  ("mint.**example**.com"), so a host that only looks like another stands out. The zaps stay spark for every mint,
+  with a bigger bolt on the right over the mint's seal, tone on tone, on the card and in the fan; the amount is
+  always whole, at any font size: it shrinks, then the mark makes room or moves away, and only then does it take
+  more lines, broken between digit groups. A claimed zap's seal fades with the card. The large card takes the width
+  it is given.
 
 ## [0.7.0]
 

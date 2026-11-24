@@ -1,10 +1,8 @@
 package io.github.zapofnakamoto.design
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -41,9 +39,9 @@ private val SMALL_CARD = RoundedCornerShape(14.dp)
 
 /**
  * A mint's zaps in the Zaps tab, as a card: the mint's name, labels and total, then its zaps as small spark cards fanned
- * out, the biggest in front with its amount, all mints' to one scale, and the range below. Certified zaps carry the gold
+ * out, the biggest in front with its amount (always whole), all mints' to one scale, and the range below. Certified zaps carry the gold
  * foil band ([zapFoil]). Every mint's zaps are spark: the mint's name and its mark (White Wallet's, in
- * [NotePileParams.colors]) tell them apart, not the cards ([NotePileParams.pattern] draws only the mark). Always the
+ * [NotePileParams.colors]) tell them apart, and on the cards its seal behind the big bolt ([zapSeal]). Always the
  * same height, so swiping between mints keeps the page still. The whole card opens the mint's zaps, its ripple inside
  * the card's corners.
  */
@@ -61,7 +59,7 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // The cards are spark for every mint: the mark beside the name is what tells them apart at a glance.
+                    // The cards are spark for every mint: the mark beside the name, and the seal on the cards, tell them apart.
                     if (params.mint != null)
                         LocalBrandDesign.current.components.MintMark(
                             MintMarkParams(params.pattern, params.colors, params.home, 24.dp),
@@ -112,6 +110,20 @@ private fun ZapFan(params: NotePileParams, modifier: Modifier) {
         }
         fun width(msat: Long): Dp = smallest + (largest - smallest) * sqrt(msat.toFloat() / params.largestMsat.coerceAtLeast(1))
         val front = width(shown.first())
+        // The front amount whole, left of the bolt; on a small card the bolt gives way ([rememberAmountFit]).
+        val amountStyle = MaterialTheme.typography.headlineSmall
+        val frontHeight = front * 0.56f
+        val fit = rememberAmountFit(
+            params.bills.first(),
+            amountStyle,
+            width = front - 14.dp - frontHeight * 0.11f,
+            minFont = 12.sp,
+            markMax = frontHeight * 0.62f,
+            markMin = 22.dp,
+            gap = 8.dp,
+            // Below its top padding, within the card, which cuts what reaches past it.
+            maxHeight = frontHeight - 12.dp,
+        )
         val step = if (shown.size > 1) minOf(56.dp, (maxWidth - front) / (shown.size - 1)) else 0.dp
         for (r in shown.indices.reversed()) {
             val w = width(shown[r])
@@ -131,19 +143,29 @@ private fun ZapFan(params: NotePileParams, modifier: Modifier) {
                         },
                     )
                     .shadow(2.dp, SMALL_CARD)
+                    .clip(SMALL_CARD)
                     .background(fill, SMALL_CARD)
                     .zapFoil(params.billsCertified.getOrElse(r) { false }, 14.dp, gold, colors.onTertiary),
             ) {
-                ZapBolt(ink, 22.dp, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 10.dp))
+                // The bolt big on the right, over its mint's seal (cut at the card's edge), tone on tone; on the front card as big as
+                // its amount leaves room for, or none.
+                val bolt = if (r == 0) fit.mark else h * 0.62f
+                if (bolt != null)
+                    ZapBolt(
+                        ink,
+                        bolt,
+                        Modifier.align(Alignment.CenterEnd)
+                            .padding(end = h * 0.11f)
+                            .zapSeal(params.pattern, ink.copy(alpha = ink.alpha * 0.12f), bolt * 0.71f),
+                    )
                 // Decorative: the card is read out by its mint, labels, total and range, not by its biggest zap.
-                // Shrunk to fit, never cut: a small front card beside a much bigger zap on another mint, or large fonts.
                 if (r == 0)
-                    BasicText(
-                        params.bills.first(),
-                        Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 12.dp, end = 40.dp).clearAndSetSemantics {},
-                        style = MaterialTheme.typography.headlineSmall.copy(color = colors.onPrimaryContainer),
-                        maxLines = 1,
-                        autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = MaterialTheme.typography.headlineSmall.fontSize),
+                    FittedAmount(
+                        fit,
+                        colors.onPrimaryContainer,
+                        Modifier.align(Alignment.TopStart)
+                            .padding(start = 14.dp, top = 12.dp, end = frontHeight * 0.11f)
+                            .clearAndSetSemantics {},
                     )
             }
         }
