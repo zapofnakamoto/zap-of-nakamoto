@@ -189,8 +189,10 @@ variant, muted bolt) without the gold band. Above the total the mark
 **A mint's zaps** (White Wallet's `NotePile`, `ZapPile.kt`). A card (24 dp corners, `surfaceContainerLowest`, an
 `outlineVariant` edge) with the mint's name, labels and total, then up to seven small spark cards (14 dp corners)
 fanned out, the biggest in front with its amount in Unbounded (`headlineSmall`) and the bolt top right; those behind
-are spark faded towards the surface, their bolt muted. Every mint's zaps are spark: the name tells the mints apart, not
-a colour (White Wallet's per-mint bill colours are left unused). The front amount shrinks to fit rather than being cut.
+are spark faded towards the surface, their bolt muted. Every mint's zaps are spark: the name tells the mints apart, with
+White Wallet's mark of the mint (24 dp) beside it, not a colour or a design on the cards (White Wallet's bill colours
+and `pattern` are left unused on them). The mark, the mint's seal ringed by its border, is White Wallet's default
+wherever mints are listed or picked. The front amount shrinks to fit rather than being cut.
 All mints' cards share one scale, and every pile is as high as the others, so swiping between mints keeps the page
 still.
 

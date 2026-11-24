@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.sqrt
+import whitewallet.brand.ui.LocalBrandDesign
+import whitewallet.brand.ui.MintMarkParams
 import whitewallet.brand.ui.NotePileParams
 
 private val PILE = RoundedCornerShape(24.dp)
@@ -40,8 +42,8 @@ private val SMALL_CARD = RoundedCornerShape(14.dp)
 /**
  * A mint's zaps in the Zaps tab, as a card: the mint's name, labels and total, then its zaps as small spark cards fanned
  * out, the biggest in front with its amount, all mints' to one scale, and the range below. Certified zaps carry the gold
- * foil band ([zapFoil]). Every mint's zaps are spark: the mint's name tells them apart, not a colour
- * ([NotePileParams.colors] is left unused). Always the same height, so swiping between mints keeps the page still. The
+ * foil band ([zapFoil]). Every mint's zaps are spark: the mint's name and its mark (White Wallet's, in
+ * [NotePileParams.colors]) tell them apart, not the cards ([NotePileParams.pattern] draws only the mark). Always the same height, so swiping between mints keeps the page still. The
  * whole card opens the mint's zaps, its ripple inside the card's corners.
  */
 @Composable
@@ -57,9 +59,13 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (params.trusted && params.mint != null)
-                        Icon(params.trustedIcon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // The cards are spark for every mint: the mark beside the name is what tells them apart at a glance.
+                    if (params.mint != null)
+                        LocalBrandDesign.current.components.MintMark(
+                            MintMarkParams(params.pattern, params.colors, params.home, 24.dp),
+                            Modifier,
+                        )
                     Text(params.mint ?: params.labels, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (params.mint != null)
