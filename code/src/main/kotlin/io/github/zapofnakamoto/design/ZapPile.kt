@@ -43,8 +43,9 @@ private val SMALL_CARD = RoundedCornerShape(14.dp)
  * A mint's zaps in the Zaps tab, as a card: the mint's name, labels and total, then its zaps as small spark cards fanned
  * out, the biggest in front with its amount, all mints' to one scale, and the range below. Certified zaps carry the gold
  * foil band ([zapFoil]). Every mint's zaps are spark: the mint's name and its mark (White Wallet's, in
- * [NotePileParams.colors]) tell them apart, not the cards ([NotePileParams.pattern] draws only the mark). Always the same height, so swiping between mints keeps the page still. The
- * whole card opens the mint's zaps, its ripple inside the card's corners.
+ * [NotePileParams.colors]) tell them apart, not the cards ([NotePileParams.pattern] draws only the mark). Always the
+ * same height, so swiping between mints keeps the page still. The whole card opens the mint's zaps, its ripple inside
+ * the card's corners.
  */
 @Composable
 internal fun ZapPile(params: NotePileParams, modifier: Modifier) {

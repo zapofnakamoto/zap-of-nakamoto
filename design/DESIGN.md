@@ -192,7 +192,7 @@ fanned out, the biggest in front with its amount in Unbounded (`headlineSmall`) 
 are spark faded towards the surface, their bolt muted. Every mint's zaps are spark: the name tells the mints apart, with
 White Wallet's mark of the mint (24 dp) beside it, not a colour or a design on the cards (White Wallet's bill colours
 and `pattern` are left unused on them). The mark, the mint's seal ringed by its border, is White Wallet's default
-wherever mints are listed or picked. The front amount shrinks to fit rather than being cut.
+where mints are listed or picked. The front amount shrinks to fit rather than being cut.
 All mints' cards share one scale, and every pile is as high as the others, so swiping between mints keeps the page
 still.
 

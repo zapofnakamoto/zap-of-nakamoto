@@ -21,7 +21,7 @@ only to try it out, with tiny amounts you could lose.
   drawn in ink. "Show all" on the
   needs-attention card lists what needs you, by mint. A handed-out zap its mint doesn't know is turned over like
   the other handed-out zaps and names its mint; a zap its mint doesn't know is a muted tile, without the band.
-- Each mint has a mark of its own beside its name, wherever mints are listed or picked and above its zaps: a small
+- Each mint has a mark of its own beside its name, where mints are listed or picked and above its zaps: a small
   seal taken from its host, the same on every phone. The part of a mint's host that was registered is bolder
   ("mint.**example**.com"), so a host that only looks like another stands out. The zaps themselves stay spark for
   every mint.
