@@ -97,7 +97,7 @@ class ZapAmountTest {
             if (wider.mark == null) assertNull(narrower.mark)
             assertTrue(narrower.lines >= wider.lines)
         }
-        val shrunk = fits.first { it.mark != null && it.mark!! < 80.dp }
+        val shrunk = fits.first { it.mark != null && it.mark < 80.dp }
         assertEquals("the mark only gives way once the amount is at its smallest", 12.sp, shrunk.style.fontSize)
         assertTrue("there is a width with the amount alone on one line", fits.any { it.mark == null && it.lines == 1 })
         assertTrue("narrow enough, the amount takes two lines", fits.any { it.lines == 2 })
