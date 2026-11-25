@@ -21,7 +21,7 @@ app for experts and power users would be a different brand.)
 | One account | `wallets.max=1`, `accounts.max=1`: one recovery phrase with one account, no switcher, no "Add account" |
 | One Lightning address, asked for at setup | `addresses.lightning=optional`, `addresses.max=1` |
 | Zaps kept as they arrive; one zap per mint on request | `notes.strategies=single,manual`, `notes.strategy.default=manual` ("Keep only one zap" also renews the address's zaps) |
-| Notes from elsewhere come home by themselves | `notes.collect.atHomeMint=always` (fee cap 2 %) |
+| Zaps from elsewhere come home by themselves, unless the user turns it off | `notes.collect.atHomeMint=on` (fee cap 2 %): "Move everything to …" in Zap settings, on for every account |
 | Told what the wallet did by itself | `notes.maintenance.notices=always`: "Combined 2 zaps into one of ₿63. You got ₿1 in fees back.", no switch |
 | Zaps in sight, nothing that needs managing | `notes.view=tab`: the Zaps tab lists them one by one, in Zap's look; sharing, splitting or combining them there is up to the user, as the wallet looks after them by itself. Mints are there to look at and change (`mints.visible=true`), never needed |
 | A plain history | `history.filter=none`: no filters, and nothing about the wallet's own upkeep of the zaps |

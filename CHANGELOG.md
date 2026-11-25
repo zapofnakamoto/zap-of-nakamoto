@@ -32,6 +32,11 @@ only to try it out, with tiny amounts you could lose.
   more lines, broken between digit groups. A claimed zap's seal fades with the card. The large card takes the width
   it is given.
 
+### Changed
+
+- Moving zaps from other mints to your home mint can be turned off: Zap settings → "Move everything to …", per
+  account. It stays on until you turn it off.
+
 ## [0.7.0]
 
 On White Wallet v0.10.0.
