@@ -36,6 +36,7 @@ only to try it out, with tiny amounts you could lose.
 
 - Moving zaps from other mints to your home mint can be turned off: Zap settings → "Move everything to …", per
   account. It stays on until you turn it off.
+- The Zaps tab starts with your balance: the zap above it is gone. An empty tab still shows it, above the hint.
 
 ## [0.7.0]
 

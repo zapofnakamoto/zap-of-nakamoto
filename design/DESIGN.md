@@ -197,9 +197,8 @@ zap (with its icon), and its age. While a zap is being paid or its payment is un
 and the bolt is muted. Handed-out zaps sit under their own heading on a turned-over tile, ink with a spark bolt
 (raised ink in dark), with "Waiting to be claimed" and a dot under the amount while one waits (one its mint
 doesn't know says so instead), and their mint below. A zap its mint doesn't know is set aside: a muted tile (surface
-variant, muted bolt) without the gold band. Above the total the mark
-(56 dp) waits while zaps are out and rests otherwise; an empty tab shows it once, 112 dp and Curious, above
-"No zaps yet." The mint headers are White Wallet's.
+variant, muted bolt) without the gold band. The total has no mark above it; an empty tab shows it once, 112 dp and Curious,
+above "No zaps yet." The mint headers are White Wallet's.
 
 **A mint's zaps** (White Wallet's `NotePile`, `ZapPile.kt`). A card (24 dp corners, `surfaceContainerLowest`, an
 `outlineVariant` edge) with the mint's name, labels and total, then up to seven small spark cards (14 dp corners)

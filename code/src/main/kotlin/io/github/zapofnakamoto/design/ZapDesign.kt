@@ -76,8 +76,7 @@ object ZapDesign : BrandDesign {
             Anchor.HomeHeader -> if (context.status == WalletStatus.Empty) 128.dp else 88.dp
             // Not on a handed-out zap's page: there the mark is on the zap (ZapNote).
             Anchor.ReceiveHeader, Anchor.SendHeader, Anchor.ClaimResult, Anchor.SendResult, Anchor.MoveResult, Anchor.AddressResult -> 72.dp
-            // The Zaps tab: waiting while zaps you handed out wait, curious once, above the hint, when there are none.
-            Anchor.NotesHeader -> if (context.status == WalletStatus.Empty) null else 56.dp
+            // The Zaps tab: no mark above the total; curious once, above the hint, when there are no zaps.
             Anchor.NotesEmpty -> 112.dp
             // The loading screen: the mark works (Focus, pulsing) where the balance was.
             Anchor.Loading -> 96.dp
