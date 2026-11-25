@@ -63,7 +63,7 @@ just run        # the same on a chosen device (ANDROID_SERIAL=<id>)
 just build      # only the debug APK
 just release    # the release APK (signed with keystore.properties or WW_KEYSTORE*, see below)
 just check      # brand check, Zap's tests, release build and lint, as CI does
-just test-screenshots  # the small set of screenshots and the contrast check, as CI draws them (slow)
+just test-screenshots  # the small set of screenshots and the contrast check, as CI draws them (slow; before a merge)
 just screenshots  # every screen preview in Zap's design, and what changed since the last run
 ```
 

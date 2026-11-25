@@ -51,7 +51,8 @@ emulator: pinned-check
     esac
     ANDROID_SERIAL="${emulators[0]}" just -f {{ ww }}/justfile run {{ brand }}
 
-# Not the screenshots with the contrast check, which are slow: `just test-screenshots` (CI runs them too).
+# Not the screenshots with the contrast check, which are slow: `just test-screenshots`, before a merge to main or a
+# release (CI runs them too).
 # What CI checks, but the screenshots: no brand values in White Wallet's code, Zap's own tests, the release build with lint
 [group('checks')]
 check: pinned-check
