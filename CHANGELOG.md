@@ -38,6 +38,11 @@ only to try it out, with tiny amounts you could lose.
   account. It stays on until you turn it off.
 - The Zaps tab starts with your balance: the zap above it is gone. An empty tab still shows it, above the hint.
 
+### Fixed
+
+- The "Details" button on the messages at the bottom of the screen was barely visible, light and dark: the messages are
+  now ink with a spark button in light, paper with an ink button in dark.
+
 ## [0.7.0]
 
 On White Wallet v0.10.0.

@@ -28,6 +28,10 @@
     <color name="brand_surface_tint">@color/zap_paper</color>
     <color name="brand_outline">@color/zap_ink_soft</color>
     <color name="brand_outline_variant">@color/zap_paper_deeper</color>
+    <!-- The short message at the bottom of the screen: the other look's colours, its button in spark. -->
+    <color name="brand_inverse_surface">@color/zap_ink</color>
+    <color name="brand_inverse_on_surface">@color/zap_paper</color>
+    <color name="brand_inverse_primary">@color/zap_spark</color>
 
     <color name="brand_launcher_background">@color/zap_spark</color>
 </resources>

@@ -25,4 +25,8 @@
     <color name="brand_surface_tint">@color/zap_ink</color>
     <color name="brand_outline">@color/zap_paper_soft</color>
     <color name="brand_outline_variant">@color/zap_ink_raised_more</color>
+    <!-- The short message at the bottom of the screen: the other look's colours, its button in ink. -->
+    <color name="brand_inverse_surface">@color/zap_paper</color>
+    <color name="brand_inverse_on_surface">@color/zap_ink</color>
+    <color name="brand_inverse_primary">@color/zap_ink</color>
 </resources>
