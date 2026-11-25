@@ -21,7 +21,7 @@ only to try it out, with tiny amounts you could lose.
 - The Zaps tab follows White Wallet's new notes view: each mint's zaps are a fan of small spark cards, swiped
   between mints; a tap opens the mint's zaps, and the front zap's amount shrinks to fit. A zap whose amount its mint
   certified carries a gold foil band along its bottom edge, on its card, its tile and in the fan; on paper the band is
-  drawn in ink. "Show all" on the
+  drawn in ink. "Show" on the
   needs-attention card lists what needs you, by mint. A handed-out zap its mint doesn't know is turned over like
   the other handed-out zaps and names its mint; a zap its mint doesn't know is a muted tile, without the band.
 - Each mint has a mark of its own beside its name, where mints are listed or picked and above its zaps: a small
@@ -34,6 +34,12 @@ only to try it out, with tiny amounts you could lose.
 
 ### Changed
 
+- Shorter alerts on the wallet tab: a changed signing key, zaps a mint doesn't know or a mint not answering is a
+  title, one line of what it means, and "Show", which opens the Zaps tab's page of what needs you. The Zaps tab's
+  card shows the most important one, the others counted. The backup, add-mint and scan cards are one sentence.
+- Your Lightning address is checked with its mint when Receive shows it, at most once a day, and no longer on every
+  refresh: each check tells the mint that this phone holds the name. If it doesn't reach your wallet anymore,
+  Receive says so, with "Fix".
 - Moving zaps from other mints to your home mint can be turned off: Zap settings → "Move everything to …", per
   account. It stays on until you turn it off.
 - The Zaps tab starts with your balance: the zap above it is gone. An empty tab still shows it, above the hint.

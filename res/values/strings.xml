@@ -69,19 +69,6 @@
         <item quantity="one">Your mint doesn\'t know %1$d of your zaps</item>
         <item quantity="other">Your mint doesn\'t know %1$d of your zaps</item>
     </plurals>
-    <plurals name="home_unknown_body">
-        <item quantity="one">%1$s isn\'t in your balance for now. Your wallet keeps the zap and asks the mint again by itself; once the mint knows it again, you can spend it again.</item>
-        <item quantity="other">%1$s isn\'t in your balance for now. Your wallet keeps the zaps and asks the mint again by itself; once the mint knows them again, you can spend them again.</item>
-    </plurals>
-    <plurals name="home_unknown_body_hidden">
-        <item quantity="one">It isn\'t in your balance for now. Your wallet keeps the zap and asks the mint again by itself; once the mint knows it again, you can spend it again.</item>
-        <item quantity="other">They aren\'t in your balance for now. Your wallet keeps the zaps and asks the mint again by itself; once the mint knows them again, you can spend them again.</item>
-    </plurals>
-    <plurals name="home_unknown_show">
-        <item quantity="one">Show zap</item>
-        <item quantity="other">Show zaps</item>
-    </plurals>
-    <string name="home_unknown_help_late">If the mint still doesn\'t know them, ask its operator, or archive them under Zaps.</string>
     <plurals name="notice_unknown_back">
         <item quantity="one">The mint knows a zap again: you can spend it.</item>
         <item quantity="other">The mint knows %1$d zaps again: you can spend them.</item>

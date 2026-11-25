@@ -65,19 +65,6 @@
         <item quantity="one">Deine Mint kennt %1$d deiner Zaps nicht</item>
         <item quantity="other">Deine Mint kennt %1$d deiner Zaps nicht</item>
     </plurals>
-    <plurals name="home_unknown_body">
-        <item quantity="one">%1$s sind vorerst nicht in deinem Guthaben. Deine Wallet behält den Zap und fragt die Mint von selbst wieder; sobald die Mint ihn wieder kennt, kannst du ihn wieder ausgeben.</item>
-        <item quantity="other">%1$s sind vorerst nicht in deinem Guthaben. Deine Wallet behält die Zaps und fragt die Mint von selbst wieder; sobald die Mint sie wieder kennt, kannst du sie wieder ausgeben.</item>
-    </plurals>
-    <plurals name="home_unknown_body_hidden">
-        <item quantity="one">Er ist vorerst nicht in deinem Guthaben. Deine Wallet behält den Zap und fragt die Mint von selbst wieder; sobald die Mint ihn wieder kennt, kannst du ihn wieder ausgeben.</item>
-        <item quantity="other">Sie sind vorerst nicht in deinem Guthaben. Deine Wallet behält die Zaps und fragt die Mint von selbst wieder; sobald die Mint sie wieder kennt, kannst du sie wieder ausgeben.</item>
-    </plurals>
-    <plurals name="home_unknown_show">
-        <item quantity="one">Zap anzeigen</item>
-        <item quantity="other">Zaps anzeigen</item>
-    </plurals>
-    <string name="home_unknown_help_late">Kennt die Mint sie weiterhin nicht, frag ihren Betreiber, oder archiviere sie unter Zaps.</string>
     <plurals name="notice_unknown_back">
         <item quantity="one">Die Mint kennt einen Zap wieder: Du kannst ihn ausgeben.</item>
         <item quantity="other">Die Mint kennt %1$d Zaps wieder: Du kannst sie ausgeben.</item>
