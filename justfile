@@ -51,13 +51,18 @@ emulator: pinned-check
     esac
     ANDROID_SERIAL="${emulators[0]}" just -f {{ ww }}/justfile run {{ brand }}
 
-# What CI checks: no brand values in White Wallet's code, Zap's own tests, the release build with lint, and the small set of
-# screenshots
+# Not the screenshots with the contrast check, which are slow: `just test-screenshots` (CI runs them too).
+# What CI checks, but the screenshots: no brand values in White Wallet's code, Zap's own tests, the release build with lint
 [group('checks')]
 check: pinned-check
     {{ ww }}/dev/check-brand.sh {{ brand }}
     {{ ww }}/gradlew -p {{ ww }} :brand-code:testDebugUnitTest -PbrandDir={{ brand }}
     {{ ww }}/gradlew -p {{ ww }} :app:assembleRelease :app:lintDebug -PbrandDir={{ brand }}
+
+# Fails only if a preview can't be drawn or a text in it is hard to read; run it after changing the design.
+# The small set of screenshots in Zap's design, with White Wallet's contrast check (slow), as CI draws them
+[group('checks')]
+test-screenshots: pinned-check
     {{ ww }}/gradlew -p {{ ww }} -q :screenshots:renderScreenshots -Pscreenshots=check -PbrandDir={{ brand }}
     {{ ww }}/dev/screenshots.py {{ ww }}/screenshots/build/screenshots/check/"$(basename {{ brand }})" --render {{ ww }}/screenshots/build/screenshots/render
 

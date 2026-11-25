@@ -62,7 +62,8 @@ just emulator   # the same on the running emulator
 just run        # the same on a chosen device (ANDROID_SERIAL=<id>)
 just build      # only the debug APK
 just release    # the release APK (signed with keystore.properties or WW_KEYSTORE*, see below)
-just check      # brand check, release build and the small set of screenshots, as CI does
+just check      # brand check, Zap's tests, release build and lint, as CI does
+just test-screenshots  # the small set of screenshots and the contrast check, as CI draws them (slow)
 just screenshots  # every screen preview in Zap's design, and what changed since the last run
 ```
 
@@ -129,7 +130,7 @@ Everything that ships is decided here; CI only carries it out.
 ### First release
 
 1. Take the screenshots into `zapstore/` and list them under `images:` in `zapstore.yaml`.
-2. `just check`, then push to main: `release.yml` creates the GitHub release with the APK.
+2. `just check` and `just test-screenshots`, then push to main: `release.yml` creates the GitHub release with the APK.
 3. On your machine, run `zsp` here with the publisher's bunker and choose "Publish now". It publishes the listing and
    the release, and the proof (NIP-C1) that ties the signing certificate to the publisher, so Zapstore takes later
    releases from GitHub as the publisher's. Saving `.env` is optional: it is git-ignored, but holds the bunker
