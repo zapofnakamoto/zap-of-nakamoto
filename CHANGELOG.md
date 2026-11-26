@@ -34,6 +34,10 @@ only to try it out, with tiny amounts you could lose.
 
 ### Changed
 
+- A new font, Inter, for everything: the name, your balance, headlines and all text. It has its own bitcoin sign and
+  Cyrillic letters, and every zero is slashed, so a 0 is never read as an O. The balance and headlines are a little
+  heavier, and buttons and titles are heavier than plain text as they were meant to be. Unbounded and Figtree are
+  gone, and the app is about 280 KB smaller.
 - Shorter alerts on the wallet tab: a changed signing key, zaps a mint doesn't know or a mint not answering is a
   title, one line of what it means, and "Show", which opens the Zaps tab's page of what needs you. The Zaps tab's
   card shows the most important one, the others counted. The backup, add-mint and scan cards are one sentence.

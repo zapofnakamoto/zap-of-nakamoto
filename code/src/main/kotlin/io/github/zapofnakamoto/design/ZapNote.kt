@@ -81,7 +81,7 @@ private val TILE = RoundedCornerShape(8.dp)
 
 /**
  * A zap as design/explorations/r13-spark-card.html draws it, large: a spark card with its state on top, then the amount in
- * Unbounded beside the mark, big on the right over its mint's seal ([zapSeal]), and below "Scan to claim" the QR code (or the cover
+ * the display font beside the mark, big on the right over its mint's seal ([zapSeal]), and below "Scan to claim" the QR code (or the cover
  * over it). The amount is always whole: it shrinks beside the mark, then the mark gives way ([rememberAmountFit]). Once
  * claimed it is a dashed outline, the money gone; taken back a solid one, the money yours again; on paper an ink outline, to save
  * ink. In the Zaps tab, a row with the card in small ([ZapRow]).

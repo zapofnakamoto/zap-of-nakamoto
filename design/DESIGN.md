@@ -55,7 +55,7 @@ Files: [`assets/mark-ink.svg`](assets/mark-ink.svg), [`assets/mark-spark.svg`](a
 
 ## Wordmark
 
-The display face is **Unbounded**. "zap" is set in lowercase and large. "of Nakamoto" is set
+The wordmark is text in the display font, **Inter** at weight 700. "zap" is set in lowercase and large. "of Nakamoto" is set
 small underneath it, or beside it on wide layouts. Round 7 explored geometric custom
 lettering; it was dropped.
 
@@ -72,8 +72,11 @@ Spark is never used for text on light backgrounds because the contrast is too lo
 
 ## Type
 
-- **Unbounded** for the wordmark, balance and big headlines.
-- **Figtree** for everything else.
+- **Inter** for everything, from one file (`res/font/inter.ttf`, written by `dev/font.py`).
+- The wordmark, balance and headlines are weight 700, at Inter's display size. Titles, buttons and the amounts in
+  rows are 600 and text is 400, at its text size (`res/values/zap_type.xml`).
+- A font for Zap has its own bitcoin sign, Cyrillic and a slashed zero, and is open source. The zero is slashed
+  everywhere: `dev/font.py` makes Inter's slashed zero the zero's own shape.
 
 ## States
 
@@ -153,7 +156,7 @@ A zap is bitcoin as a QR code or link: whoever claims it gets the bitcoin (White
 it as a **spark card** (rounds 12 and 13), in [`code/`](../code) (`ZapNote.kt`, White Wallet's `NoteFace`).
 
 **The card** is spark (`primaryContainer`) with 24 dp corners, at least 220 dp wide, with 16 × 14 dp padding and
-10 dp between its parts. From the top: the state line, then the amount (Unbounded, `headlineLarge`) beside the
+10 dp between its parts. From the top: the state line, then the amount (`headlineLarge`) beside the
 mark (72 dp, ink) on the right, then "Scan to claim" above the QR code, centred. The code stays exactly as White Wallet draws it, black on
 white. The state line is in small capitals with 0.1 em letter spacing, with a dot while the zap is money.
 
@@ -202,7 +205,7 @@ above "No zaps yet." The mint headers are White Wallet's.
 
 **A mint's zaps** (White Wallet's `NotePile`, `ZapPile.kt`). A card (24 dp corners, `surfaceContainerLowest`, an
 `outlineVariant` edge) with the mint's name, labels and total, then up to seven small spark cards (14 dp corners)
-fanned out, the biggest in front with its amount in Unbounded (`headlineSmall`) and the bolt big on the right over the
+fanned out, the biggest in front with its amount in `headlineSmall` and the bolt big on the right over the
 mint's seal; those behind are spark faded towards the surface, their bolt muted. Every mint's zaps are spark: the name tells the mints apart, with
 White Wallet's mark of the mint (24 dp) beside it and the mint's seal on the cards (above), not a colour
 (White Wallet's bill colours are left unused on them). The mark, the mint's seal ringed by its border, is White Wallet's default

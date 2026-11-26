@@ -41,7 +41,7 @@ and Settings with their recovery phrase, address, their mint (and other mints), 
 | `res/drawable/ic_launcher_foreground.xml` | the mark for the launcher in one colour, so themed icons work; written by `dev/mark.py` |
 | `res/values/zap_colors.xml` | the Spark palette: spark, ink, paper, gold |
 | `res/values*/brand_colors.xml` | the palette mapped onto White Wallet's colour roles: paper and ink on light, ink and spark on dark |
-| `res/font/`, `res/values/zap_type.xml` | Unbounded (balance, headlines) and Figtree (everything else), with their licences in `fonts/` |
+| `res/font/`, `res/values/zap_type.xml` | Inter for everything (heavier for the balance and headlines), cut to what Zap uses by `dev/font.py`, with its licence in `fonts/` |
 | `res/values*/strings.xml` | slogan, first-run texts, the brand term and Zap's voice, in English and German |
 | `code/` | `ZapDesign`: the living mark (it reacts to the wallet's status and payments), the celebrations on the success screens, the wordmark, spark pill buttons |
 | `dev/mark.py` | writes the mark's drawables above; run it after changing the mark |

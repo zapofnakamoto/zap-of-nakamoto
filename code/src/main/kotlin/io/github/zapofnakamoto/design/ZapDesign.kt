@@ -61,7 +61,7 @@ import whitewallet.brand.ui.walletColors
 /**
  * Zap of Nakamoto's design in code (design/DESIGN.md), on top of its resources (palette, fonts, the static mark):
  * the living mark where the wallet shows how things are going, a celebration when a payment arrives, the wordmark for the name, spark pill buttons, the
- * balance in Unbounded, the zap you hand over as a spark card with the cover over its code, and each mint's zaps as a
+ * balance in the display font, the zap you hand over as a spark card with the cover over its code, and each mint's zaps as a
  * fan of small spark cards; certified zaps carry a gold foil band.
  */
 object ZapDesign : BrandDesign {
@@ -185,7 +185,7 @@ private fun DrawScope.drawBolt(color: Color, height: Float) {
     drawPath(bolt, color)
 }
 
-/** "zap" in Unbounded over "of Nakamoto": the name as the brand sets it. Screen readers get the app's name instead. */
+/** "zap" in the display font over "of Nakamoto": the name as the brand sets it. Screen readers get the app's name instead. */
 @Composable
 private fun Wordmark(large: Boolean) {
     val type = MaterialTheme.typography
@@ -219,7 +219,7 @@ private object ZapComponents : BrandComponents {
         }
     }
 
-    /** The balance, big, in Unbounded (the display font). */
+    /** The balance, big, in the display font. */
     @Composable
     override fun Amount(params: AmountParams, modifier: Modifier) {
         Text(params.text, modifier, color = MaterialTheme.walletColors.amount, style = MaterialTheme.typography.displayMedium, textAlign = TextAlign.Center)

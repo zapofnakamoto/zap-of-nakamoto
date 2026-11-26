@@ -3,8 +3,7 @@
 <meta charset="utf-8">
 <title>Zap of Nakamoto – social preview</title>
 <style>
-  @font-face { font-family: Unbounded; src: url(../../res/font/unbounded.ttf); font-weight: 200 900; }
-  @font-face { font-family: Figtree; src: url(../../res/font/figtree.ttf); font-weight: 300 900; }
+  @font-face { font-family: Inter; src: url(../../res/font/inter.ttf); font-weight: 400 700; }
   :root { --bg: #FFD23F; --fg: #16182B; --soft: #16182B; }
   :root.ink { --bg: #16182B; --fg: #FFD23F; --soft: #FFF6D6; }
   :root.paper { --bg: #FFF6D6; --fg: #16182B; --soft: #4A4C60; }
@@ -12,9 +11,9 @@
   body { width: 1280px; height: 640px; overflow: hidden; background: var(--bg); color: var(--fg);
          display: flex; align-items: center; justify-content: center; gap: 56px; }
   svg { width: 360px; height: 360px; flex: none; }
-  .zap { font: 800 220px/0.8 Unbounded; letter-spacing: -0.04em; margin: 0 0 0 -10px; }
-  .of { font: 500 56px/1 Unbounded; letter-spacing: -0.01em; margin: 28px 0 0; color: var(--soft); }
-  .slogan { font: 600 34px/1 Figtree; margin: 44px 0 0; color: var(--soft); opacity: .8; }
+  .zap { font: 700 220px/0.8 Inter; font-variation-settings: 'opsz' 32; letter-spacing: -0.04em; margin: 0 0 0 -10px; }
+  .of { font: 500 56px/1 Inter; font-variation-settings: 'opsz' 32; letter-spacing: -0.01em; margin: 52px 0 0; color: var(--soft); }
+  .slogan { font: 600 34px/1 Inter; margin: 44px 0 0; color: var(--soft); opacity: .8; }
 </style>
 <script>document.documentElement.className = location.hash.slice(1) || 'spark'</script>
 <svg viewBox="-10 -10 120 120" aria-hidden="true">
