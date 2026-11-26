@@ -155,6 +155,7 @@ class ZapAmountTest {
         NotePileParams(
             mint = "mint.example",
             labels = "Home mint",
+            labelLines = 1,
             total = amount,
             totalMsat = 400_000_000_000,
             range = null,

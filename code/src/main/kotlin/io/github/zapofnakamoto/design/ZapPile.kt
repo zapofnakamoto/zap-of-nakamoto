@@ -41,7 +41,7 @@ private val PILE = RoundedCornerShape(24.dp)
 private val SMALL_CARD = RoundedCornerShape(14.dp)
 
 /**
- * A mint's zaps in the Zaps tab, as a card: the mint's name, labels and total, then its zaps as small spark cards fanned
+ * A mint's zaps in the Zaps tab, as a card: the mint's name and total, its labels below, then its zaps as small spark cards fanned
  * out, the biggest in front with its amount (always whole), all mints' to one scale, and the range below. Certified zaps carry the gold
  * foil band ([zapFoil]). Every mint's zaps are spark: the mint's name and its mark (White Wallet's, in
  * [NotePileParams.colors]) tell them apart, and on the cards its seal behind the big bolt ([zapSeal]). Zaps out of the
@@ -61,25 +61,19 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
             .padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // The cards are spark for every mint: the mark beside the name, and the seal on the cards, tell them apart.
-                    if (params.mint != null)
-                        LocalBrandDesign.current.components.MintMark(
-                            MintMarkParams(params.pattern, params.colors, params.home, 24.dp),
-                            Modifier,
-                        )
-                    Text(params.mint ?: params.labels, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                if (params.mint != null)
-                    Text(
-                        params.labels,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-            }
+            // The cards are spark for every mint: the mark beside the name, and the seal on the cards, tell them apart.
+            if (params.mint != null)
+                LocalBrandDesign.current.components.MintMark(MintMarkParams(params.pattern, params.colors, params.home, 24.dp), Modifier)
+            // Without a name, the labels head the card, in as many lines as every mint's card gives them.
+            val lines = if (params.mint == null) params.labelLines else 1
+            Text(
+                params.mint ?: params.labels,
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = lines,
+                minLines = lines,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
             params.total?.let { total ->
                 Text(
                     total,
@@ -89,6 +83,16 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
             }
             Icon(params.openIcon, contentDescription = null, tint = colors.onSurfaceVariant)
         }
+        // Below, the card's whole width: why none counts is a long line.
+        if (params.mint != null)
+            Text(
+                params.labels,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                maxLines = params.labelLines,
+                minLines = params.labelLines,
+                overflow = TextOverflow.Ellipsis,
+            )
         ZapFan(params, Modifier.fillMaxWidth().padding(top = 8.dp).height(160.dp))
         // Always a line, empty or not: every mint's card is as high as the others.
         Text(
