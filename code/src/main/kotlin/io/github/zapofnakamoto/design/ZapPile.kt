@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -33,6 +34,8 @@ import kotlin.math.sqrt
 import whitewallet.brand.ui.LocalBrandDesign
 import whitewallet.brand.ui.MintMarkParams
 import whitewallet.brand.ui.NotePileParams
+import whitewallet.brand.ui.NoteStatus
+import whitewallet.brand.ui.inBalance
 
 private val PILE = RoundedCornerShape(24.dp)
 private val SMALL_CARD = RoundedCornerShape(14.dp)
@@ -41,8 +44,9 @@ private val SMALL_CARD = RoundedCornerShape(14.dp)
  * A mint's zaps in the Zaps tab, as a card: the mint's name, labels and total, then its zaps as small spark cards fanned
  * out, the biggest in front with its amount (always whole), all mints' to one scale, and the range below. Certified zaps carry the gold
  * foil band ([zapFoil]). Every mint's zaps are spark: the mint's name and its mark (White Wallet's, in
- * [NotePileParams.colors]) tell them apart, and on the cards its seal behind the big bolt ([zapSeal]). Always the
- * same height, so swiping between mints keeps the page still. The whole card opens the mint's zaps, its ripple inside
+ * [NotePileParams.colors]) tell them apart, and on the cards its seal behind the big bolt ([zapSeal]). Zaps out of the
+ * balance behind the others, as on their rows: busy ones outlined, those set aside muted; with none in the balance the total is muted and "Not in your balance" takes the range's line.
+ * Always the same height, so swiping between mints keeps the page still. The whole card opens the mint's zaps, its ripple inside
  * the card's corners.
  */
 @Composable
@@ -76,13 +80,19 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
                         overflow = TextOverflow.Ellipsis,
                     )
             }
-            Text(params.total, style = MaterialTheme.typography.titleMedium)
+            params.total?.let { total ->
+                Text(
+                    total,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (params.outsideBalance != null) colors.onSurfaceVariant else Color.Unspecified,
+                )
+            }
             Icon(params.openIcon, contentDescription = null, tint = colors.onSurfaceVariant)
         }
         ZapFan(params, Modifier.fillMaxWidth().padding(top = 8.dp).height(160.dp))
         // Always a line, empty or not: every mint's card is as high as the others.
         Text(
-            params.range.orEmpty(),
+            params.outsideBalance ?: params.range.orEmpty(),
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant,
             maxLines = 1,
@@ -92,7 +102,10 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
     }
 }
 
-/** Up to seven zaps, the biggest in front, the others peeking out behind it, turned a little; none: one empty outline. */
+/**
+ * Up to seven zaps, the biggest in front, the others peeking out behind it, turned a little; those out of the balance as on their rows,
+ * the front one with its status's mark; none: one empty outline.
+ */
 @Composable
 private fun ZapFan(params: NotePileParams, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
@@ -128,8 +141,17 @@ private fun ZapFan(params: NotePileParams, modifier: Modifier) {
         for (r in shown.indices.reversed()) {
             val w = width(shown[r])
             val h = w * 0.56f
-            val fill = if (r == 0) colors.primaryContainer else lerp(colors.primaryContainer, colors.surface, 0.55f)
-            val ink = colors.onPrimaryContainer.copy(alpha = if (r == 0) 1f else 0.45f)
+            // As on the zap's row: busy (being paid, waiting for an answer) a dashed outline, set aside (unknown to its mint) a muted
+            // card without foil; the others the mint's.
+            val status = params.billsStatus.getOrElse(r) { NoteStatus.Ready }
+            val busy = status == NoteStatus.Paying || status == NoteStatus.Unclear
+            val paper = when {
+                busy -> colors.surfaceContainerLowest
+                status.inBalance -> colors.primaryContainer
+                else -> colors.surfaceVariant
+            }
+            val fill = if (r == 0 || busy) paper else lerp(paper, colors.surface, 0.55f)
+            val ink = (if (status.inBalance) colors.onPrimaryContainer else colors.onSurfaceVariant).copy(alpha = if (r == 0) 1f else 0.45f)
             // The gold fades with its card, so a band behind never outshines the one in front.
             val gold = if (r == 0) colors.tertiary else lerp(colors.tertiary, colors.surface, 0.55f)
             Box(
@@ -142,10 +164,13 @@ private fun ZapFan(params: NotePileParams, modifier: Modifier) {
                             else -> -2f
                         },
                     )
-                    .shadow(2.dp, SMALL_CARD)
+                    .then(if (busy) Modifier else Modifier.shadow(2.dp, SMALL_CARD))
                     .clip(SMALL_CARD)
                     .background(fill, SMALL_CARD)
-                    .zapFoil(params.billsCertified.getOrElse(r) { false }, 14.dp, gold, colors.onTertiary),
+                    .then(
+                        if (busy) Modifier.dashedOutline(ink, 1.5.dp, 14.dp)
+                        else Modifier.zapFoil(status.inBalance && params.billsCertified.getOrElse(r) { false }, 14.dp, gold, colors.onTertiary),
+                    ),
             ) {
                 // The bolt big on the right, over its mint's seal (cut at the card's edge), tone on tone; on the front card as big as
                 // its amount leaves room for, or none.
@@ -159,14 +184,24 @@ private fun ZapFan(params: NotePileParams, modifier: Modifier) {
                             .zapSeal(params.pattern, ink.copy(alpha = ink.alpha * 0.12f), bolt * 0.71f),
                     )
                 // Decorative: the card is read out by its mint, labels, total and range, not by its biggest zap.
-                if (r == 0)
+                if (r == 0) {
                     FittedAmount(
                         fit,
-                        colors.onPrimaryContainer,
+                        ink,
                         Modifier.align(Alignment.TopStart)
                             .padding(start = 14.dp, top = 12.dp, end = frontHeight * 0.11f)
                             .clearAndSetSemantics {},
                     )
+                    // Decorative too: the labels say why it is out of the balance.
+                    params.frontIcon?.let { icon ->
+                        Icon(
+                            icon,
+                            contentDescription = null,
+                            tint = ink,
+                            modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 12.dp).size(20.dp),
+                        )
+                    }
+                }
             }
         }
     }

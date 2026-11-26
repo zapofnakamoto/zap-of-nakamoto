@@ -38,6 +38,7 @@ import whitewallet.brand.ui.NoteFaceParams
 import whitewallet.brand.ui.NoteFacePlace
 import whitewallet.brand.ui.NoteFaceSize
 import whitewallet.brand.ui.NotePileParams
+import whitewallet.brand.ui.NoteStatus
 
 // Native graphics: real text widths, which the fit is about. 420 dpi, a common phone's, so dp don't land on whole pixels.
 @RunWith(RobolectricTestRunner::class)
@@ -157,9 +158,12 @@ class ZapAmountTest {
             total = amount,
             totalMsat = 400_000_000_000,
             range = null,
+            outsideBalance = null,
             bills = listOf(amount),
             billsMsat = listOf(400_000_000_000),
             billsCertified = listOf(true),
+            billsStatus = listOf(NoteStatus.Ready),
+            frontIcon = null,
             // Another mint holds a far bigger zap: this mint's front card is drawn at its smallest.
             largestMsat = 400_000_000_000_000,
             colors = NoteColors(Color.Yellow, Color.Black),

@@ -337,7 +337,7 @@ internal fun ZapQrCodeCover(params: QrCodeCoverParams, modifier: Modifier) {
 }
 
 /** A dashed edge just inside the bounds, with [radius] corners. */
-private fun Modifier.dashedOutline(color: Color, width: Dp, radius: Dp) = drawBehind {
+internal fun Modifier.dashedOutline(color: Color, width: Dp, radius: Dp) = drawBehind {
     val w = width.toPx()
     drawRoundRect(
         color,

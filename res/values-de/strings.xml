@@ -166,6 +166,14 @@
         <item quantity="one">%d Zap wartet auf eine Antwort</item>
         <item quantity="other">%d Zaps warten auf eine Antwort</item>
     </plurals>
+    <plurals name="notes_pile_unknown">
+        <item quantity="one">%d Zap der Mint unbekannt</item>
+        <item quantity="other">%d Zaps der Mint unbekannt</item>
+    </plurals>
+    <plurals name="notes_pile_paying">
+        <item quantity="one">%d Zap wird bezahlt</item>
+        <item quantity="other">%d Zaps werden bezahlt</item>
+    </plurals>
     <plurals name="notes_attention_received">
         <item quantity="one">%d empfangener Zap braucht dich</item>
         <item quantity="other">%d empfangene Zaps brauchen dich</item>
