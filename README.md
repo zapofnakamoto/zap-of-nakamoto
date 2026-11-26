@@ -17,13 +17,13 @@ app for experts and power users would be a different brand.)
 | Rule | How (brand.properties) |
 |---|---|
 | One mint, chosen for the user, another if they want | `mints.suggestions=mint.lnurlcash.com` is preselected at setup and restore; `mints.custom=true` lets users type another one there ("Custom…"), and `mints.changeable=true` lets them change it later |
-| One trusted mint | the home mint, whichever it is, is trusted by default; Settings → Mints (`mints.visible=true`) shows it, and others can be trusted by hand |
+| One trusted mint | the home mint, whichever it is, is trusted by default; Settings → Mints shows it, and others can be trusted by hand |
 | One account | `wallets.max=1`, `accounts.max=1`: one recovery phrase with one account, no switcher, no "Add account" |
 | One Lightning address, asked for at setup | `addresses.lightning=optional`, `addresses.max=1` |
 | Zaps kept as they arrive; one zap per mint on request | `notes.strategies=single,manual`, `notes.strategy.default=manual` ("Keep only one zap" also renews the address's zaps) |
 | Zaps from elsewhere come home by themselves, unless the user turns it off | `notes.collect.atHomeMint=on` (fee cap 2 %): "Move everything to …" in Zap settings, on for every account |
 | Told what the wallet did by itself | `notes.maintenance.notices=always`: "Combined 2 zaps into one of ₿63. You got ₿1 in fees back.", no switch |
-| Zaps in sight, nothing that needs managing | `notes.view=tab`: the Zaps tab lists them one by one, in Zap's look; sharing, splitting or combining them there is up to the user, as the wallet looks after them by itself. Mints are there to look at and change (`mints.visible=true`), never needed |
+| Zaps in sight, nothing that needs managing | `notes.view=tab`: the Zaps tab lists them one by one, in Zap's look; sharing, splitting or combining them there is up to the user, as the wallet looks after them by itself. Mints are there to look at and change, never needed |
 | A plain history | `history.filter=none`: no filters, and nothing about the wallet's own upkeep of the zaps |
 | One unit, no choice | `amounts.unit.default=bitcoin` (₿1,000; texts say "bitcoin", never "BTC" or "sats"), `amounts.unit.changeable=false` (no Amounts page) |
 | No developer tools in sight | `developer.options=hidden`: never in release builds (debug builds unlock them by tapping the version in About seven times) |

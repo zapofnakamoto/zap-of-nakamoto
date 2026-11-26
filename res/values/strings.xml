@@ -65,10 +65,6 @@
         <item quantity="one">%2$s doesn\'t know %1$d of your zaps</item>
         <item quantity="other">%2$s doesn\'t know %1$d of your zaps</item>
     </plurals>
-    <plurals name="home_unknown_title_unnamed">
-        <item quantity="one">Your mint doesn\'t know %1$d of your zaps</item>
-        <item quantity="other">Your mint doesn\'t know %1$d of your zaps</item>
-    </plurals>
     <plurals name="notice_unknown_back">
         <item quantity="one">The mint knows a zap again: you can spend it.</item>
         <item quantity="other">The mint knows %1$d zaps again: you can spend them.</item>
@@ -161,10 +157,6 @@
     <plurals name="notes_attention_unknown">
         <item quantity="one">Your mints don\'t know %d of your zaps</item>
         <item quantity="other">Your mints don\'t know %d of your zaps</item>
-    </plurals>
-    <plurals name="notes_attention_unknown_unnamed">
-        <item quantity="one">Your mint doesn\'t know %d of your zaps</item>
-        <item quantity="other">Your mint doesn\'t know %d of your zaps</item>
     </plurals>
     <plurals name="notes_attention_waiting">
         <item quantity="one">%d zap waiting for an answer</item>

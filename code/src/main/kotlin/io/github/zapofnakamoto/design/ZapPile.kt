@@ -62,15 +62,12 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // The cards are spark for every mint: the mark beside the name, and the seal on the cards, tell them apart.
-            if (params.mint != null)
-                LocalBrandDesign.current.components.MintMark(MintMarkParams(params.pattern, params.colors, params.home, 24.dp), Modifier)
-            // Without a name, the labels head the card, in as many lines as every mint's card gives them.
-            val lines = if (params.mint == null) params.labelLines else 1
+            LocalBrandDesign.current.components.MintMark(MintMarkParams(params.pattern, params.colors, params.home, 24.dp), Modifier)
             Text(
-                params.mint ?: params.labels,
+                params.mint,
                 style = MaterialTheme.typography.titleSmall,
-                maxLines = lines,
-                minLines = lines,
+                maxLines = 1,
+                minLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
@@ -84,15 +81,14 @@ internal fun ZapPile(params: NotePileParams, modifier: Modifier) {
             Icon(params.openIcon, contentDescription = null, tint = colors.onSurfaceVariant)
         }
         // Below, the card's whole width: why none counts is a long line.
-        if (params.mint != null)
-            Text(
-                params.labels,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                maxLines = params.labelLines,
-                minLines = params.labelLines,
-                overflow = TextOverflow.Ellipsis,
-            )
+        Text(
+            params.labels,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+            maxLines = params.labelLines,
+            minLines = params.labelLines,
+            overflow = TextOverflow.Ellipsis,
+        )
         ZapFan(params, Modifier.fillMaxWidth().padding(top = 8.dp).height(160.dp))
         // Always a line, empty or not: every mint's card is as high as the others.
         Text(

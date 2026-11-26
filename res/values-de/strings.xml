@@ -61,10 +61,6 @@
         <item quantity="one">%2$s kennt %1$d deiner Zaps nicht</item>
         <item quantity="other">%2$s kennt %1$d deiner Zaps nicht</item>
     </plurals>
-    <plurals name="home_unknown_title_unnamed">
-        <item quantity="one">Deine Mint kennt %1$d deiner Zaps nicht</item>
-        <item quantity="other">Deine Mint kennt %1$d deiner Zaps nicht</item>
-    </plurals>
     <plurals name="notice_unknown_back">
         <item quantity="one">Die Mint kennt einen Zap wieder: Du kannst ihn ausgeben.</item>
         <item quantity="other">Die Mint kennt %1$d Zaps wieder: Du kannst sie ausgeben.</item>
@@ -157,10 +153,6 @@
     <plurals name="notes_attention_unknown">
         <item quantity="one">Deine Mints kennen %d deiner Zaps nicht</item>
         <item quantity="other">Deine Mints kennen %d deiner Zaps nicht</item>
-    </plurals>
-    <plurals name="notes_attention_unknown_unnamed">
-        <item quantity="one">Deine Mint kennt %d deiner Zaps nicht</item>
-        <item quantity="other">Deine Mint kennt %d deiner Zaps nicht</item>
     </plurals>
     <plurals name="notes_attention_waiting">
         <item quantity="one">%d Zap wartet auf eine Antwort</item>
