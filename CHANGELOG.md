@@ -9,6 +9,10 @@ only to try it out, with tiny amounts you could lose.
 
 ## [Unreleased]
 
+## [0.8.0]
+
+On White Wallet v0.11.0.
+
 ### Added
 
 - One Mints page: your home mint is a card on top, in Zap's colours, with your money there and "Change home mint";
