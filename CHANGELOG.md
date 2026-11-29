@@ -31,6 +31,18 @@ only to try it out, with tiny amounts you could lose.
   always whole, at any font size: it shrinks, then the mark makes room or moves away, and only then does it take
   more lines, broken between digit groups. A claimed zap's seal fades with the card. The large card takes the width
   it is given.
+- Every money moment ends on the success screen when it worked, else on a result screen that says what didn't
+  happen ("Not paid", "Not moved", "Not handed out", "Not received"), with Done and, where it helps, Try again:
+  claiming a zap (also one you handed out, from its QR code's page), a payment, moving money to another account, mint
+  or home, a new home mint, using a mint's new signing key, and a finished backup. A refused claim says in plain words
+  what happened, with the mint's own words below.
+- A zap's main button is "Hand out", with what it does right under it. A handed-out zap is never "taken back": the
+  action is "Claim it yourself" everywhere. One situation has one wording on every screen: Done ends, Try again
+  retries, Check again asks again.
+- A zap waiting for its recipient can be shown as `lnurlw://` or as `LNURL`, for wallets that read only LNURL1
+  links; the QR code, Share, Copy and Print follow. A `lnurlw://` or `lnurlp://` link that another wallet wrapped in
+  an LNURL1 is read too.
+- Settings → Wallets marks the wallet in use with a check.
 
 ### Changed
 
@@ -49,11 +61,45 @@ only to try it out, with tiny amounts you could lose.
 - The Zaps tab starts with your balance: the zap above it is gone. An empty tab still shows it, above the hint.
 - The Zaps tab's balance is as large as the Wallet tab's.
 - The messages at the bottom of the screen can be swiped away.
+- Zap stays quick as you use it: zaps, payments and received zaps are read by what a screen needs instead of
+  everything ever kept, keys are worked out about twice as fast, and the wallet's work no longer runs on the main
+  thread. A scan of 30 zaps took about half as long.
+- The app is about 3.7 MB smaller: it no longer carries libraries for 32-bit x86, which nothing with Android 13 or
+  later runs. Phones and emulators are as before.
+- A button at work keeps its label and its look; a small spinner shows beside the label only if the work takes more
+  than a moment.
+- Receive finds a payment to your Lightning address sooner: it looks there at once, then every 5 seconds.
+- A mint that shows no signing key is refused before anything is added, with "Check again". A mint picked from the
+  list is asked right away, so one that isn't answering says so before "Next".
+- What went wrong is said in your language, never in the app's or the phone's English. A mint's own words stay
+  its own: "Message from the mint: “…”".
+- A zap received as a link and not claimed yet is calm while it only waits: one line under the balance, and its row
+  says what it waits for (you being back online, its mint answering, the next refresh).
+- Choosing a home mint when the account has none is "Choose home mint", and no mint is picked for you. Receive no
+  longer shows the QR code, Copy or Share for an address that doesn't reach your wallet any more. Moving money leaves
+  out a mint whose signing key doesn't match, and says so.
+- A zap you received that its mint calls spent or being paid out is spent for good and never tried again. A zap of
+  yours whose payment failed is renewed on a fresh key by the next refresh, for free.
+- With large text, a list row no longer splits its words, and the buttons of the success screens stay at the bottom.
 
 ### Fixed
 
 - The "Details" button on the messages at the bottom of the screen was barely visible, light and dark: the messages are
   now ink with a spark button in light, paper with an ink button in dark.
+- Move money could say "Not moved … (already moved)" after it had moved the money. Nothing was moved twice.
+- Moving money between mints showed one fee in the preview and another in the result, once even a fee below zero.
+  Both agree now, and a move that costs nothing says so.
+- A mint that refused to renew the zaps of a failed payment was asked again on every refresh, without end. It is now
+  left alone for an hour; the zaps stay in your balance meanwhile.
+- A zap someone else claimed, or another phone with your phrase spent, after it was checked is set aside at once
+  instead of being tried again and again.
+- Send checks a pay link or Lightning address scanned while offline again once you're back online.
+- Invoice QR codes are less dense.
+- A zap handed out while offline that its mint doesn't know no longer gets stuck: it is set aside and can be archived,
+  and "Claim it yourself" claims it as soon as its mint knows it again. The archive keeps handed-out zaps apart and no
+  longer says they come back into your balance by themselves.
+- Claiming a handed-out zap yourself no longer says "Couldn't connect" when its mint answered: a refusal says so, with
+  the mint's own words.
 
 ## [0.7.0]
 
