@@ -206,10 +206,6 @@
         <item quantity="one">%1$d Zap zu %2$d neu aufgeteilt</item>
         <item quantity="other">%1$d Zaps zu %2$d neu aufgeteilt</item>
     </plurals>
-    <plurals name="notice_renewed">
-        <item quantity="one">%1$d Zap erneuert</item>
-        <item quantity="other">%1$d Zaps erneuert</item>
-    </plurals>
 
     <!-- The loading screen, while the wallet works on the zaps -->
     <plurals name="home_working_checking_notes">
@@ -218,7 +214,6 @@
     </plurals>
     <string name="home_working_combining">Deine Zaps werden zusammengelegt …</string>
     <string name="home_working_splitting">Deine Zaps werden aufgeteilt …</string>
-    <string name="home_working_renewing">Deine Zaps werden erneuert …</string>
     <!-- Zaps in Schuss halten: der Filter für die Pflege im Verlauf, der Umgang mit Zaps und das Verschieben -->
     <string name="history_filter_maintenance">Pflege der Zaps</string>
     <string name="history_only_maintenance">Bisher nur Pflege der Zaps.</string>
@@ -235,15 +230,13 @@
     <string name="settings_strategy_single">Nur einen Zap behalten</string>
     <string name="settings_strategy_single_hint">Alle Zaps zu einem pro Mint zusammenlegen. Kostenlos.</string>
     <string name="settings_strategy_manual_hint">Zaps so behalten, wie sie ankommen.</string>
-    <string name="settings_auto_renew">Zaps an deine Adresse automatisch erneuern</string>
-    <string name="settings_auto_renew_hint">Verschiebt jeden Zap, der an deine Adresse gezahlt wurde, auf einen neuen Schlüssel dieser Wallet. Andere Zaps bleiben, wo sie sind.</string>
     <plurals name="mint_balance">
         <item quantity="one">%1$s in %2$d Zap</item>
         <item quantity="other">%1$s in %2$d Zaps</item>
     </plurals>
     <string name="notes_collect_hint">Zaps, die du anderswo bekommst, werden automatisch hierher verschoben, wenn die Gebühren in deinem Limit bleiben. Danach gilt für sie „Umgang mit Zaps“ oben.</string>
     <string name="notes_collect_pending">Die Zaps von %1$s werden verschoben; sie kommen gleich an.</string>
-    <string name="settings_notices_hint">Eine kurze Nachricht, wenn die Wallet deine Zaps von selbst zusammengelegt, aufgeteilt, erneuert oder verschoben hat.</string>
+    <string name="settings_notices_hint">Eine kurze Nachricht, wenn die Wallet deine Zaps von selbst zusammengelegt, aufgeteilt oder verschoben hat.</string>
     <string name="scan_notes_title">Nach Zaps suchen</string>
     <plurals name="scan_mint_checking_notes">
         <item quantity="one">Dein Zap wird geprüft …</item>
