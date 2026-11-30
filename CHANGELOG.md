@@ -16,6 +16,11 @@ only to try it out, with tiny amounts you could lose.
   tab, and it stays after the zap is claimed, by its recipient or by you. Only you see it: it is never part of the
   link, and the recovery phrase doesn't bring it back.
 
+### Changed
+
+- A text field the app opens for you, such as the comment's, starts with the cursor at the end of its text, so typing
+  goes on from there.
+
 ### Removed
 
 - "Auto-renew zaps to your address", the switch under Zap settings. Your recovery phrase backs those zaps up like any
