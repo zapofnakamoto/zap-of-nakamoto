@@ -9,6 +9,10 @@ only to try it out, with tiny amounts you could lose.
 
 ## [Unreleased]
 
+## [0.9.0]
+
+Based on White Wallet v0.12.0.
+
 ### Added
 
 - A comment on a zap you hand out, such as who it's for: type it on the zap's page, right under the zap, when you
