@@ -16,6 +16,12 @@ only to try it out, with tiny amounts you could lose.
   tab, and it stays after the zap is claimed, by its recipient or by you. Only you see it: it is never part of the
   link, and the recovery phrase doesn't bring it back.
 
+### Removed
+
+- "Auto-renew zaps to your address", the switch under Zap settings. Your recovery phrase backs those zaps up like any
+  other, and moving them to fresh keys hid nothing from the mint. They are now ordinary zaps: "Keep only one zap"
+  combines them with the rest, "Manual" leaves them as they are. Renewing a zap by hand stays.
+
 ## [0.8.0]
 
 On White Wallet v0.11.0.
