@@ -90,7 +90,7 @@ Everything that ships is decided here; CI only carries it out.
   a commit of its own (`chore(release): v…`) then raises `app.version.code` and `app.version.name` (patch for fixes and
   wording, minor for anything new) and names that section.
 - **Versions** are the app's own [semver](https://semver.org/), independent of White Wallet's (each `CHANGELOG.md`
-  section says which White Wallet it's on). Until 1.0.0 the app is a beta and any release may break things; 1.0.0
+  section says which White Wallet it's based on). Until 1.0.0 the app is a beta and any release may break things; 1.0.0
   is a decision made here, never a White Wallet update's.
 - **Changes that need an unreleased White Wallet** (a string key, a brand key or an extension point that isn't in a
   release yet) are made on main too: set `white-wallet.version` to `main`, and CI builds against White Wallet's main,

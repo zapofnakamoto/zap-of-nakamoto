@@ -29,7 +29,7 @@ only to try it out, with tiny amounts you could lose.
 
 ## [0.8.0]
 
-On White Wallet v0.11.0.
+Based on White Wallet v0.11.0.
 
 ### Added
 
@@ -125,7 +125,7 @@ On White Wallet v0.11.0.
 
 ## [0.7.0]
 
-On White Wallet v0.10.0.
+Based on White Wallet v0.10.0.
 
 ### Added
 
@@ -191,7 +191,7 @@ On White Wallet v0.10.0.
 
 ## [0.6.0]
 
-On White Wallet v0.9.0.
+Based on White Wallet v0.9.0.
 
 ### Added
 
@@ -229,7 +229,7 @@ On White Wallet v0.9.0.
 
 ## [0.5.0]
 
-On White Wallet v0.8.1.
+Based on White Wallet v0.8.1.
 
 ### Added
 
@@ -283,7 +283,7 @@ On White Wallet v0.8.1.
 
 ## [0.4.0]
 
-On White Wallet v0.6.3. From here on the version is the app's own (semver), no longer White Wallet's.
+Based on White Wallet v0.6.3. From here on the version is the app's own (semver), no longer White Wallet's.
 
 ### Added
 
@@ -335,7 +335,7 @@ On White Wallet v0.6.3. From here on the version is the app's own (semver), no l
 
 ## [0.3.0]
 
-On White Wallet v0.3.0.
+Based on White Wallet v0.3.0.
 
 ### Added
 
@@ -344,7 +344,7 @@ On White Wallet v0.3.0.
 
 ## [0.2.0]
 
-On White Wallet v0.2.0.
+Based on White Wallet v0.2.0.
 
 ### Added
 
@@ -365,4 +365,4 @@ On White Wallet v0.2.0.
 
 ## [0.1.0]
 
-First release, on White Wallet v0.1.0.
+First release, based on White Wallet v0.1.0.

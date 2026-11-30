@@ -76,7 +76,7 @@ jobs:
           sed -i -E "s/^app.version.code=.*/app.version.code=$code/; s/^app.version.name=.*/app.version.name=$name/" brand.properties
           # The new section takes over what ## [Unreleased] holds, White Wallet's release notes after it; Unreleased
           # stays, empty.
-          printf '## [%s]\n\nOn White Wallet %s.\n' "$name" "$TAG" > "$RUNNER_TEMP/head.md"
+          printf '## [%s]\n\nBased on White Wallet %s.\n' "$name" "$TAG" > "$RUNNER_TEMP/head.md"
           awk -v head="$RUNNER_TEMP/head.md" -v notes="$RUNNER_TEMP/notes.md" '
             function put(f,  l) { while ((getline l < f) > 0) print l; close(f) }
             state == 1 && /^## \[/ { put(notes); print ""; state = 2 }
