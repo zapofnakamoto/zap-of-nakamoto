@@ -9,6 +9,13 @@ only to try it out, with tiny amounts you could lose.
 
 ## [Unreleased]
 
+### Added
+
+- A comment on a zap you hand out, such as who it's for: type it on the zap's page, right under the zap, when you
+  hand it out or any time later. It saves by itself and shows on the zap's History entry and on its row in the Zaps
+  tab, and it stays after the zap is claimed, by its recipient or by you. Only you see it: it is never part of the
+  link, and the recovery phrase doesn't bring it back.
+
 ## [0.8.0]
 
 On White Wallet v0.11.0.

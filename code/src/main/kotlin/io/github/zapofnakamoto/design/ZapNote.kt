@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -208,7 +209,7 @@ private fun AmountWithMark(fit: AmountFit, amount: @Composable () -> Unit, mark:
 /**
  * One zap in the Zaps tab: the card in small (a spark tile with the bolt, dashed while the zap is being paid or its
  * payment is unclear, turned over, ink with a spark bolt, once handed out), the amount, what is unusual about it (handed
- * out: that it waits to be claimed, and where), and its age. A zap set aside (its mint doesn't know it) is a muted
+ * out: that it waits to be claimed, and where, and the user's comment on it), and its age. A zap set aside (its mint doesn't know it) is a muted
  * tile. The tap and, while selecting, the checkbox's state are the app's.
  */
 @Composable
@@ -265,6 +266,8 @@ private fun ZapRow(params: NoteFaceParams, modifier: Modifier) {
                 }
             }
             if (handedOut) params.mint?.let { Text(it, style = small, color = colors.onSurfaceVariant) }
+            // The user's own words on a handed-out zap (who it's for): in the text's colour, apart from what Zap says.
+            params.comment?.let { Text(it, style = small, color = colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
         params.age?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
     }
